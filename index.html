@@ -6,7 +6,7 @@
   <title>🎬 Movie Review Writing Lab — Grade 5 EFL (A2)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Fredoka (playful cinema headings) & Plus Jakarta Sans (clear child-friendly body) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,10 +21,10 @@
           },
           colors: {
             cinema: {
-              bg: '#0b1021',
-              card: '#12182f',
-              panel: '#1a2240',
-              border: '#2c3766',
+              bg: '#090d16',
+              card: '#0f172a',
+              panel: '#18223a',
+              border: '#2b3a63',
               purple: '#7c3aed',
               purpleLight: '#a78bfa',
               gold: '#f59e0b',
@@ -39,13 +39,13 @@
 
   <style>
     body {
-      background-color: #0b1021;
+      background-color: #090d16;
       color: #f8fafc;
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-image:
-        radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.16) 0%, transparent 38%),
-        radial-gradient(circle at 88% 12%, rgba(225, 29, 72, 0.14) 0%, transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.1) 0%, transparent 45%);
+        radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.17) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(225, 29, 72, 0.15) 0%, transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.11) 0%, transparent 45%);
       min-height: 100vh;
     }
 
@@ -54,49 +54,28 @@
       letter-spacing: 0.01em;
     }
 
-    /* Cinema Marquee Bulbs Effect */
-    .marquee-border {
-      position: relative;
-      border: 2px solid #f59e0b;
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.18), inset 0 0 18px rgba(124, 58, 237, 0.15);
-    }
-
-    .marquee-dots {
-      background-image: radial-gradient(#fbbf24 2px, transparent 2.5px);
-      background-size: 16px 16px;
-    }
-
-    /* Film Strip Perforations */
-    .film-strip {
-      background-image: linear-gradient(to right, #0b1021 40%, transparent 40%);
-      background-size: 20px 10px;
-      background-repeat: repeat-x;
-    }
-
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0b1021;
+      background: #090d16;
     }
     ::-webkit-scrollbar-thumb {
-      background: #2c3766;
+      background: #2b3a63;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #7c3aed;
     }
 
-    /* Smooth stage transition */
     .stage-fade {
-      animation: fadeSlideUp 0.28s ease-out;
+      animation: fadeSlideUp 0.25s ease-out;
     }
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
@@ -104,15 +83,13 @@
       }
     }
 
-    /* Star hover glow */
     .star-btn {
       transition: transform 0.15s ease, filter 0.15s ease;
     }
     .star-btn:hover {
-      transform: scale(1.18) rotate(-4deg);
+      transform: scale(1.16) rotate(-4deg);
     }
 
-    /* Print Stylesheet for Final Movie Magazine Review PDF */
     @media print {
       body {
         background: #ffffff !important;
@@ -131,10 +108,9 @@
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 !important;
-        padding: 20px !important;
+        padding: 18px !important;
       }
       #magazine-print-area * {
-        color-adjust: exact;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -147,7 +123,7 @@
   <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- TOP CINEMA MARQUEE HEADER -->
-  <header class="no-print border-b border-cinema-border bg-cinema-card/90 backdrop-blur-md sticky top-0 z-30">
+  <header class="no-print border-b border-cinema-border bg-cinema-card/95 backdrop-blur-md sticky top-0 z-30">
     <div class="h-1.5 w-full bg-gradient-to-r from-cinema-red via-cinema-gold to-cinema-purple"></div>
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand -->
@@ -179,9 +155,9 @@
         </button>
 
         <button id="btn-teacher-hub" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/50 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
-          <span>🔐</span>
+          <span>🎓</span>
           <span>Teacher Hub</span>
-          <span id="sheets-status-dot" class="w-2 h-2 rounded-full bg-amber-400" title="Connection status"></span>
+          <span id="sheets-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400" title="Connection status"></span>
         </button>
       </div>
     </div>
@@ -224,28 +200,24 @@
         </div>
 
         <!-- Step Pills -->
-        <div id="stage-pills" class="grid grid-cols-7 gap-1.5 sm:gap-2">
-          <!-- Rendered via JS -->
-        </div>
+        <div id="stage-pills" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
       </div>
     </section>
 
-    <!-- VALIDATION ALERT BOX (Shown when trying to skip incomplete stage) -->
-    <div id="validation-banner" class="no-print hidden mb-5 rounded-2xl bg-rose-950/80 border-2 border-rose-500 p-4 text-rose-100 shadow-lg">
+    <!-- VALIDATION ALERT BOX -->
+    <div id="validation-banner" class="no-print hidden mb-5 rounded-2xl bg-rose-950/90 border-2 border-rose-500 p-4 text-rose-100 shadow-lg">
       <div class="flex items-start gap-3">
         <span class="text-2xl">🎬</span>
         <div class="flex-1">
           <h3 class="font-bold text-base text-rose-300 mb-1">Hold on, Critic! Complete this stage first:</h3>
           <ul id="validation-list" class="list-disc list-inside text-sm space-y-1 text-rose-100"></ul>
         </div>
-        <button type="button" onclick="hideValidationBanner()" class="text-rose-300 hover:text-white text-lg font-bold px-2 cursor-pointer">✕</button>
+        <button id="btn-close-validation" type="button" class="text-rose-300 hover:text-white text-lg font-bold px-2 cursor-pointer">✕</button>
       </div>
     </div>
 
     <!-- DYNAMIC STAGE VIEWPORT -->
-    <div id="stage-container" class="stage-fade">
-      <!-- Active stage content injected by JS -->
-    </div>
+    <div id="stage-container" class="stage-fade"></div>
 
     <!-- BOTTOM NAVIGATION BAR -->
     <div id="bottom-nav" class="no-print mt-6 flex items-center justify-between gap-4 bg-cinema-card border border-cinema-border rounded-2xl p-4 shadow-lg">
@@ -266,7 +238,7 @@
 
   </main>
 
-  <!-- CUSTOM CONFIRMATION MODAL (Replaces confirm() / alert()) -->
+  <!-- CUSTOM CONFIRMATION MODAL -->
   <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-cinema-card border-2 border-amber-400/60 rounded-3xl max-w-md w-full p-6 shadow-2xl">
       <div class="text-3xl mb-2" id="confirm-icon">🍿</div>
@@ -288,7 +260,7 @@
           <span class="text-2xl">🎓</span>
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-amber-300">Teacher Hub & Google Sheets Integration</h2>
-            <p class="text-xs text-slate-300">Configure Google Sheets Web App & review classroom submissions</p>
+            <p class="text-xs text-slate-300">Review classroom submissions & configure Google Sheets Web App</p>
           </div>
         </div>
         <button id="close-teacher-modal" type="button" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-600 text-white font-bold flex items-center justify-center cursor-pointer">✕</button>
@@ -298,7 +270,7 @@
       <div id="teacher-pin-gate" class="p-8 text-center max-w-md mx-auto">
         <div class="text-4xl mb-3">🔐</div>
         <h3 class="text-xl font-bold text-white mb-2">Teacher Access Only</h3>
-        <p class="text-sm text-slate-300 mb-4">Enter the Teacher PIN to configure Google Sheets and view student reviews. <br><span class="text-xs text-amber-300">(Default PIN: <code class="bg-slate-800 px-1.5 py-0.5 rounded">TEACHER2026</code>)</span></p>
+        <p class="text-sm text-slate-300 mb-4">Enter the Teacher PIN to view student reviews and configure Google Sheets.<br><span class="text-xs text-amber-300">(Default PIN: <code class="bg-slate-800 px-1.5 py-0.5 rounded">TEACHER2026</code>)</span></p>
         <div class="flex gap-2">
           <input id="teacher-pin-input" type="password" placeholder="Enter Teacher PIN..." class="flex-1 rounded-xl bg-cinema-bg border border-cinema-border px-4 py-2.5 text-white focus:border-amber-400 focus:outline-none" />
           <button id="teacher-pin-submit" type="button" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold cursor-pointer">Unlock</button>
@@ -309,32 +281,49 @@
       <!-- Unlocked Teacher Content -->
       <div id="teacher-unlocked-body" class="hidden flex-1 flex flex-col overflow-hidden">
         <!-- Tabs -->
-        <div class="flex border-b border-cinema-border bg-cinema-bg/60 px-6 pt-3 gap-2">
-          <button type="button" data-teacher-tab="setup" class="teacher-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-sm bg-cinema-panel text-amber-300 border-t border-x border-cinema-border cursor-pointer">
-            ⚙️ 1. Google Sheets Setup & Apps Script
+        <div class="flex flex-wrap border-b border-cinema-border bg-cinema-bg/60 px-6 pt-3 gap-2">
+          <button type="button" data-teacher-tab="submissions" class="teacher-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-sm bg-cinema-panel text-amber-300 border-t border-x border-cinema-border cursor-pointer">
+            📊 Submissions (<span id="local-sub-count">0</span>)
           </button>
-          <button type="button" data-teacher-tab="submissions" class="teacher-tab-btn px-4 py-2.5 rounded-t-xl font-semibold text-sm text-slate-400 hover:text-white cursor-pointer">
-            📊 2. Local Device Submissions (<span id="local-sub-count">0</span>)
+          <button type="button" data-teacher-tab="connection" class="teacher-tab-btn px-4 py-2.5 rounded-t-xl font-semibold text-sm text-slate-400 hover:text-white cursor-pointer">
+            🔗 Connection & Settings
+          </button>
+          <button type="button" data-teacher-tab="script" class="teacher-tab-btn px-4 py-2.5 rounded-t-xl font-semibold text-sm text-slate-400 hover:text-white cursor-pointer">
+            💻 Apps Script & Setup
           </button>
         </div>
 
-        <!-- Tab 1: Google Sheets Setup -->
-        <div id="teacher-tab-setup" class="p-6 overflow-y-auto space-y-6 text-sm">
-          <!-- Connection URL Card -->
-          <div class="bg-cinema-panel border border-amber-400/40 rounded-2xl p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 class="text-base font-bold text-amber-300">🔗 Step A: Connect Google Apps Script Web App URL</h3>
+        <!-- Tab 1: Submissions Dashboard -->
+        <div id="teacher-tab-submissions" class="p-6 overflow-y-auto space-y-4 text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-cinema-panel p-4 rounded-2xl border border-cinema-border">
+            <div class="flex flex-wrap gap-2 flex-1">
+              <input id="filter-student" type="text" placeholder="Filter by student or movie title..." class="rounded-xl bg-cinema-bg border border-cinema-border px-3 py-2 text-xs sm:text-sm text-white flex-1 min-w-[180px]" />
+              <input id="filter-grade" type="text" placeholder="Filter by grade (e.g. 5A)..." class="rounded-xl bg-cinema-bg border border-cinema-border px-3 py-2 text-xs sm:text-sm text-white w-44" />
+            </div>
+            <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
+              📥 Export CSV
+            </button>
+          </div>
+
+          <div id="local-submissions-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Tab 2: Connection & Settings -->
+        <div id="teacher-tab-connection" class="hidden p-6 overflow-y-auto space-y-5 text-sm">
+          <div class="bg-cinema-panel border border-amber-400/40 rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-amber-300">🔗 Google Apps Script Web App URL</h3>
               <span id="connection-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                 Not Connected Yet
               </span>
             </div>
-            <p class="text-xs text-slate-300 mb-3">
-              Paste the <strong>Web App URL</strong> generated after deploying your Google Apps Script below. Students on this browser will automatically submit reviews directly to your Google Sheet. (For Chromebook labs, you can also paste the URL into <code class="text-amber-300">DEFAULT_APPS_SCRIPT_URL</code> in the HTML file).
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Paste your deployed Google Apps Script Web App URL (ending in <code class="text-amber-300">/exec</code>) below to save it on this browser, or paste it into <code class="text-amber-300">const DEFAULT_APPS_SCRIPT_URL = "";</code> inside <code class="text-amber-300">index.html</code> on GitHub so every student device connects automatically.
             </p>
             <div class="flex flex-col sm:flex-row gap-2">
               <input id="apps-script-url-input" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 rounded-xl bg-cinema-bg border border-cinema-border px-3.5 py-2.5 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none" />
               <button id="save-apps-script-url" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm cursor-pointer">
-                Save URL
+                Save & Activate Connection
               </button>
               <button id="clear-apps-script-url" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm cursor-pointer">
                 Disconnect
@@ -342,88 +331,156 @@
             </div>
           </div>
 
-          <!-- Step-by-Step Guide -->
-          <div class="bg-cinema-bg border border-cinema-border rounded-2xl p-5 space-y-3">
-            <h3 class="text-base font-bold text-purple-300">📋 Step B: How to Set Up Your Google Sheets Teacher Dashboard</h3>
-            <ol class="list-decimal list-inside space-y-2 text-slate-200 text-xs sm:text-sm leading-relaxed">
-              <li>Go to <a href="https://sheets.new" target="_blank" rel="noopener" class="text-amber-400 underline font-semibold">sheets.new</a> and create a new Google Sheet named <strong>"Grade 5 Movie Reviews"</strong>.</li>
-              <li>In Row 1, add headers for Columns <strong>A to P</strong> (or let the Apps Script create them automatically on first submission!). Add Teacher-only columns in <strong>Q (Teacher Grade)</strong>, <strong>R (Teacher Feedback)</strong>, and <strong>S (Checked Status)</strong>.</li>
-              <li>In Google Sheets, click <strong>Extensions → Apps Script</strong>. Delete any starter code and paste the complete script below.</li>
-              <li>Click <strong>Deploy → New deployment</strong>. Select type: <strong>Web app</strong>.</li>
-              <li>Set <em>Execute as</em>: <strong>Me (your email)</strong>, and <em>Who has access</em>: <strong>Anyone</strong> (required so students do not need Google Cloud credentials).</li>
-              <li>Click <strong>Deploy</strong>, authorize permissions, and copy the <strong>Web App URL</strong> ending in <code class="text-amber-300">/exec</code>.</li>
-              <li>Paste that URL in Step A above! Your Google Sheet remains private to you while receiving every student submission in real time.</li>
-            </ol>
-
-            <!-- Columns Reference Table -->
-            <div class="pt-2">
-              <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Spreadsheet Column Mapping (A – S):</p>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>A:</strong> Date & Time</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>B:</strong> Student Name</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>C:</strong> Grade / Group</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>D:</strong> Movie Title</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>E:</strong> Movie Type</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>F:</strong> Genre</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>G:</strong> Main Characters</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>H:</strong> Synopsis</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>I:</strong> Review Highlights</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>J:</strong> Personal Opinion</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>K:</strong> Star Rating</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>L:</strong> Rating Reason</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>M:</strong> Recommendation</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>N:</strong> Word Count</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>O:</strong> Complete Review</div>
-                <div class="bg-cinema-panel p-2 rounded-lg border border-cinema-border"><strong>P:</strong> Status</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Google Apps Script Code Block -->
-          <div class="bg-cinema-bg border border-cinema-border rounded-2xl p-5">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="text-base font-bold text-emerald-300">💻 Step C: Complete Google Apps Script Code (Code.gs)</h3>
-              <button id="copy-apps-script-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-                <span>📋</span>
-                <span>Copy Apps Script</span>
-              </button>
-            </div>
-            <pre id="apps-script-code-block" class="bg-slate-950 text-emerald-300 p-4 rounded-xl text-xs overflow-x-auto border border-slate-800 leading-relaxed max-h-64"></pre>
+          <div class="bg-cinema-bg border border-cinema-border rounded-2xl p-4 text-xs text-slate-300 space-y-1.5">
+            <p class="font-bold text-purple-300">Spreadsheet Column Structure (Columns A – R):</p>
+            <p><strong>A:</strong> Date & Time | <strong>B:</strong> Student Name | <strong>C:</strong> Grade/Group | <strong>D:</strong> Movie Title | <strong>E:</strong> Movie Type | <strong>F:</strong> Genre | <strong>G:</strong> Main Characters | <strong>H:</strong> Synopsis | <strong>I:</strong> Review Highlights | <strong>J:</strong> Personal Opinion | <strong>K:</strong> Star Rating | <strong>L:</strong> Rating Explanation | <strong>M:</strong> Recommendation | <strong>N:</strong> Word Count | <strong>O:</strong> Final Complete Review | <strong>P:</strong> Status | <strong>Q:</strong> Teacher Grade | <strong>R:</strong> Teacher Feedback</p>
           </div>
         </div>
 
-        <!-- Tab 2: Local Device Submissions Viewer -->
-        <div id="teacher-tab-submissions" class="hidden p-6 overflow-y-auto space-y-4 text-sm">
-          <div class="flex flex-wrap items-center justify-between gap-3 bg-cinema-panel p-4 rounded-2xl border border-cinema-border">
-            <div class="flex flex-wrap gap-2 flex-1">
-              <input id="filter-student" type="text" placeholder="Filter by student or movie..." class="rounded-xl bg-cinema-bg border border-cinema-border px-3 py-2 text-xs sm:text-sm text-white" />
-              <input id="filter-grade" type="text" placeholder="Filter by grade (e.g. 5A)..." class="rounded-xl bg-cinema-bg border border-cinema-border px-3 py-2 text-xs sm:text-sm text-white w-40" />
-            </div>
-            <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
-              📥 Export CSV
-            </button>
+        <!-- Tab 3: Apps Script & Setup -->
+        <div id="teacher-tab-script" class="hidden p-6 overflow-y-auto space-y-5 text-sm">
+          <div class="bg-cinema-bg border border-cinema-border rounded-2xl p-5 space-y-2.5">
+            <h3 class="text-base font-bold text-purple-300">📋 Deployment Steps for Google Sheets</h3>
+            <ol class="list-decimal list-inside space-y-1.5 text-slate-200 text-xs sm:text-sm leading-relaxed">
+              <li>Open <strong>sheets.google.com</strong>, create a blank spreadsheet, and click <strong>Extensions → Apps Script</strong>.</li>
+              <li>Delete any default code, click <strong>Copy Script Code</strong> below, paste it into the editor, and click <strong>Save</strong>.</li>
+              <li>Click <strong>Deploy → New deployment</strong>, choose type <strong>Web app</strong>, set <em>Execute as</em> to <strong>Me</strong>, and set <em>Who has access</em> to <strong>Anyone</strong>.</li>
+              <li>Authorize permissions, copy the <strong>Web App URL</strong> ending in <code class="text-amber-300">/exec</code>, and paste it into <code class="text-amber-300">DEFAULT_APPS_SCRIPT_URL</code> in GitHub or in the Connection tab.</li>
+            </ol>
           </div>
 
-          <div id="local-submissions-list" class="space-y-3">
-            <!-- Populated dynamically -->
+          <div class="bg-cinema-bg border border-cinema-border rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-base font-bold text-emerald-300">💻 Google Apps Script Backend Code (Code.gs)</h3>
+              <button id="copy-apps-script-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                <span>📋</span>
+                <span>Copy Script Code</span>
+              </button>
+            </div>
+            <pre id="apps-script-code-block" class="bg-slate-950 text-emerald-300 p-4 rounded-xl text-xs overflow-x-auto border border-slate-800 leading-relaxed max-h-64"></pre>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- SAFE NON-EXECUTABLE TEMPLATE FOR GOOGLE APPS SCRIPT (Prevents any JS quote/backtick syntax error) -->
+  <template id="apps-script-template">function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+    // Create headers automatically on first submission
+    if (sheet.getLastRow() === 0) {
+      var headers = [
+        "Submission Date & Time",
+        "Student Name",
+        "Grade / Group",
+        "Movie Title",
+        "Movie Type",
+        "Genre",
+        "Main Characters",
+        "Synopsis",
+        "Review Highlights",
+        "Personal Opinion",
+        "Star Rating",
+        "Rating Explanation",
+        "Recommendation",
+        "Word Count",
+        "Final Complete Movie Review",
+        "Submission Status",
+        "Teacher Grade (Optional)",
+        "Teacher Feedback (Optional)"
+      ];
+      sheet.appendRow(headers);
+      sheet.getRange(1, 1, 1, headers.length)
+        .setFontWeight("bold")
+        .setBackground("#1e1b4b")
+        .setFontColor("#fbbf24");
+      sheet.setFrozenRows(1);
+    }
+
+    var data = JSON.parse(e.postData.contents);
+
+    if (!data.studentName || !data.movieTitle || !data.synopsis) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ result: "error", message: "Missing required fields." }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var row = [
+      data.submittedAt || new Date().toLocaleString(),
+      data.studentName || "",
+      data.gradeGroup || "",
+      data.movieTitle || "",
+      data.movieType || "",
+      data.genre || "",
+      data.mainCharacters || "",
+      data.synopsis || "",
+      data.highlights || "",
+      data.opinion || "",
+      data.rating || "",
+      data.ratingReason || "",
+      data.recommendation || "",
+      data.wordCount || 0,
+      data.finalReview || "",
+      data.status || "Submitted",
+      "",
+      ""
+    ];
+
+    // Prevent accidental duplicates (update existing row if same Student + Movie)
+    var lastRow = sheet.getLastRow();
+    var duplicateRow = -1;
+    if (lastRow > 1) {
+      var existing = sheet.getRange(2, 2, lastRow - 1, 3).getValues();
+      for (var i = 0; i < existing.length; i++) {
+        var sName = String(existing[i][0]).trim().toLowerCase();
+        var mTitle = String(existing[i][2]).trim().toLowerCase();
+        if (
+          sName === String(data.studentName).trim().toLowerCase() &&
+          mTitle === String(data.movieTitle).trim().toLowerCase()
+        ) {
+          duplicateRow = i + 2;
+          break;
+        }
+      }
+    }
+
+    if (duplicateRow > 1) {
+      sheet.getRange(duplicateRow, 1, 1, 16).setValues([row.slice(0, 16)]);
+      sheet.getRange(duplicateRow, 16).setValue("Updated Submission");
+    } else {
+      sheet.appendRow(row);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ result: "success", row: sheet.getLastRow() }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ result: "error", message: error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "Movie Review Writing Lab Endpoint Active" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</template>
+
   <!-- MAIN APPLICATION SCRIPT -->
   <script>
     /*************************************************************************
      * CONFIGURATION & STATE MANAGEMENT
      *************************************************************************/
-    // Teachers deploying across school Chromebooks can optionally paste their
-    // deployed Google Apps Script Web App URL directly inside the quotes below:
+    // Paste your Google Apps Script Web App URL (ending in /exec) inside the quotes below:
     const DEFAULT_APPS_SCRIPT_URL = "";
     const TEACHER_PIN = "TEACHER2026";
-    const STORAGE_KEY_DRAFT = "movie_review_lab_draft_v1";
-    const STORAGE_KEY_URL = "movie_review_lab_sheets_url_v1";
-    const STORAGE_KEY_SUBMISSIONS = "movie_review_lab_submissions_v1";
+    const STORAGE_KEY_DRAFT = "movie_review_lab_draft_v2";
+    const STORAGE_KEY_URL = "movie_review_lab_sheets_url_v2";
+    const STORAGE_KEY_SUBMISSIONS = "movie_review_lab_submissions_v2";
 
     const STAGES = [
       { id: 1, short: "Movie", title: "Choose Your Movie", icon: "🍿" },
@@ -456,14 +513,14 @@
     ];
 
     const HIGHLIGHT_FEATURES = [
-      { id: "Characters", icon: "🧑‍🎤", prompt: "Who was great and why?" },
-      { id: "Story / Plot", icon: "📖", prompt: "What made the story exciting?" },
-      { id: "Animation", icon: "🎨", prompt: "How did the drawings or 3D look?" },
-      { id: "Special Effects", icon: "✨", prompt: "What cool magic or action effects appeared?" },
-      { id: "Music and Sound", icon: "🎵", prompt: "How were the songs or sound effects?" },
-      { id: "Funny Moments", icon: "😂", prompt: "What made you laugh?" },
-      { id: "Exciting Scenes", icon: "⚡", prompt: "Which action or adventure part was thrilling?" },
-      { id: "Costumes and Settings", icon: "👑", prompt: "How did the clothes and places look?" }
+      { id: "Characters", icon: "🧑‍🎤" },
+      { id: "Story / Plot", icon: "📖" },
+      { id: "Animation", icon: "🎨" },
+      { id: "Special Effects", icon: "✨" },
+      { id: "Music and Sound", icon: "🎵" },
+      { id: "Funny Moments", icon: "😂" },
+      { id: "Exciting Scenes", icon: "⚡" },
+      { id: "Costumes and Settings", icon: "👑" }
     ];
 
     const VOCAB_BANK = [
@@ -487,7 +544,6 @@
       5: { stars: "⭐⭐⭐⭐⭐", text: "5 – Excellent", desc: "A masterpiece! One of my favourites!" }
     };
 
-    // Default initial state
     function getDefaultState() {
       const today = new Date().toISOString().split("T")[0];
       return {
@@ -495,32 +551,25 @@
         studentName: "",
         studentGrade: "",
         reviewDate: today,
-        // Stage 1
         movieTitle: "",
         genre: "",
-        movieType: "", // "Animated" or "Live-action"
+        movieType: "",
         mainCharacters: "",
         setting: "",
         posterTheme: "magic",
         posterCustomDataUrl: "",
         showStage1Example: false,
-        // Stage 2
         synopsis: "",
         synopsisChecklist: { who: false, where: false, problem: false, events: false },
-        // Stage 3
         selectedFeatures: [],
         featureNotes: {},
         highlightsText: "",
-        // Stage 4
         opinionText: "",
-        adjMatches: {}, // { adj: selectedMeaning }
-        // Stage 5
+        adjMatches: {},
         starRating: 0,
         ratingExplanation: "",
-        // Stage 6
         recommendChoice: "Yes, I recommend it!",
         recommendationText: "",
-        // Submission tracking
         submittedSignature: "",
         lastSubmittedAt: ""
       };
@@ -532,8 +581,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY_DRAFT);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          return { ...getDefaultState(), ...parsed };
+          return Object.assign(getDefaultState(), JSON.parse(raw));
         }
       } catch (e) {
         console.warn("Could not load saved draft:", e);
@@ -541,16 +589,15 @@
       return getDefaultState();
     }
 
-    function saveState(showToastNotification = false) {
+    function saveState(showToastNotification) {
       try {
         localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(state));
         if (showToastNotification) {
           showToast("Progress saved on this device! 💾", "success");
         }
       } catch (e) {
-        // If custom uploaded image is too large for localStorage, strip image and retry
         if (state.posterCustomDataUrl) {
-          const fallbackState = { ...state, posterCustomDataUrl: "" };
+          const fallbackState = Object.assign({}, state, { posterCustomDataUrl: "" });
           try {
             localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(fallbackState));
             if (showToastNotification) {
@@ -567,6 +614,11 @@
       return localStorage.getItem(STORAGE_KEY_URL) || DEFAULT_APPS_SCRIPT_URL || "";
     }
 
+    function getAppsScriptCodeText() {
+      const tpl = document.getElementById("apps-script-template");
+      return tpl ? tpl.innerHTML.trim() : "";
+    }
+
     /*************************************************************************
      * UTILITY HELPERS: WORD COUNT & A2 GRAMMAR / SPELLING FEEDBACK
      *************************************************************************/
@@ -576,7 +628,7 @@
     }
 
     function escapeHtml(str) {
-      if (!str) return "";
+      if (str === null || str === undefined) return "";
       return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -585,33 +637,25 @@
         .replace(/'/g, "&#039;");
     }
 
-    /**
-     * Non-intrusive A2 Grammar & Spelling Analyzer
-     * Checks common Grade 5 EFL patterns without modifying the student's text.
-     */
-    function analyzeA2Writing(text, contextType = "general") {
+    function analyzeA2Writing(text) {
       const tips = [];
       const trimmed = (text || "").trim();
       if (!trimmed) {
         return [{ type: "info", msg: "Start typing above to see friendly grammar and spelling tips!" }];
       }
 
-      // 1. Capital letter at start
       if (/^[a-z]/.test(trimmed)) {
-        tips.push({ type: "warn", msg: "Capital Letter: Remember to start your first sentence with a BIG letter (A, B, C...)." });
+        tips.push({ type: "warn", msg: "Capital Letter: Start your first sentence with a BIG letter (A, B, C...)." });
       }
 
-      // 2. End punctuation
       if (!/[.!?]$/.test(trimmed)) {
         tips.push({ type: "warn", msg: "Punctuation: Finish your last sentence with a full stop (.) or exclamation mark (!)." });
       }
 
-      // 3. Lowercase pronoun "i"
       if (/\bi\b/.test(trimmed)) {
         tips.push({ type: "warn", msg: 'Pronoun "I": Always write the word "I" with a capital letter (e.g., "I liked...", not "i liked...").' });
       }
 
-      // 4. Present Simple 3rd-person singular checks (very common in A2 movie synopses)
       const thirdPersonChecks = [
         { regex: /\b(he|she|it|the movie|the film|the story|the hero)\s+go\b/i, hint: 'Present Simple: Use "goes" after he/she/it/the story (e.g., "He goes...").' },
         { regex: /\b(he|she|it|the movie|the film|the story|the hero)\s+have\b/i, hint: 'Present Simple: Use "has" after he/she/it/the movie (e.g., "It has...").' },
@@ -619,13 +663,12 @@
         { regex: /\b(the characters|they)\s+is\b/i, hint: 'Subject-Verb Agreement: Use "are" with plural nouns ("The characters are...").' },
         { regex: /\b(he|she|it)\s+(want|need|find|help|live|try|meet)\b/i, hint: 'Present Simple: Add -s / -es to verbs after he/she/it (wants, finds, helps, lives, tries).' }
       ];
-      thirdPersonChecks.forEach(rule => {
+      thirdPersonChecks.forEach(function(rule) {
         if (rule.regex.test(trimmed)) {
           tips.push({ type: "grammar", msg: rule.hint });
         }
       });
 
-      // 5. Common Grade 5 EFL spelling mistakes
       const spellingMap = [
         { wrong: /\bbecouse\b|\bbecuz\b|\bbecasue\b/i, right: "because" },
         { wrong: /\bfavrite\b|\bfavorit\b/i, right: "favourite (or favorite)" },
@@ -638,13 +681,12 @@
         { wrong: /\bbeautifull\b/i, right: "beautiful" },
         { wrong: /\brealy\b/i, right: "really" }
       ];
-      spellingMap.forEach(item => {
+      spellingMap.forEach(function(item) {
         if (item.wrong.test(trimmed)) {
-          tips.push({ type: "spell", msg: `Spelling Check: Check the spelling of "${item.right}".` });
+          tips.push({ type: "spell", msg: 'Spelling Check: Check the spelling of "' + item.right + '".' });
         }
       });
 
-      // 6. Connector encouragement
       const hasConnector = /\b(and|but|because|also|however|so)\b/i.test(trimmed);
       if (countWords(trimmed) >= 15 && !hasConnector) {
         tips.push({ type: "boost", msg: 'A2 Level-Up: Try connecting two ideas using "and", "but", "because", "also", or "however"!' });
@@ -656,33 +698,33 @@
       return tips;
     }
 
-    function renderWritingFeedbackBox(text, contextType) {
-      const tips = analyzeA2Writing(text, contextType);
-      return `
-        <div class="mt-3 rounded-2xl bg-cinema-bg/90 border border-cinema-border p-3.5">
-          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">
-            <span>🪄</span>
-            <span>A2 Writing Coach (Grammar & Spelling Check)</span>
-          </div>
-          <ul class="space-y-1.5 text-xs sm:text-sm">
-            ${tips.map(t => {
-              let badge = "💡";
-              let color = "text-slate-300";
-              if (t.type === "good") { badge = "✅"; color = "text-emerald-300 font-semibold"; }
-              if (t.type === "warn") { badge = "✏️"; color = "text-amber-300"; }
-              if (t.type === "grammar") { badge = "📘"; color = "text-sky-300"; }
-              if (t.type === "spell") { badge = "🔤"; color = "text-rose-300"; }
-              if (t.type === "boost") { badge = "🚀"; color = "text-purple-300"; }
-              return `<li class="flex items-start gap-2 ${color}"><span>${badge}</span><span>${escapeHtml(t.msg)}</span></li>`;
-            }).join("")}
-          </ul>
-        </div>
-      `;
+    function renderWritingFeedbackBox(text) {
+      const tips = analyzeA2Writing(text);
+      const itemsHtml = tips.map(function(t) {
+        let badge = "💡";
+        let color = "text-slate-300";
+        if (t.type === "good") { badge = "✅"; color = "text-emerald-300 font-semibold"; }
+        if (t.type === "warn") { badge = "✏️"; color = "text-amber-300"; }
+        if (t.type === "grammar") { badge = "📘"; color = "text-sky-300"; }
+        if (t.type === "spell") { badge = "🔤"; color = "text-rose-300"; }
+        if (t.type === "boost") { badge = "🚀"; color = "text-purple-300"; }
+        return '<li class="flex items-start gap-2 ' + color + '"><span>' + badge + '</span><span>' + escapeHtml(t.msg) + '</span></li>';
+      }).join("");
+
+      return (
+        '<div class="mt-3 rounded-2xl bg-cinema-bg/90 border border-cinema-border p-3.5">' +
+          '<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">' +
+            '<span>🪄</span>' +
+            '<span>A2 Writing Coach (Grammar & Spelling Check)</span>' +
+          '</div>' +
+          '<ul class="space-y-1.5 text-xs sm:text-sm">' + itemsHtml + '</ul>' +
+        '</div>'
+      );
     }
 
     function renderWordMeter(count, min, max) {
       let statusColor = "text-amber-300 bg-amber-500/15 border-amber-500/40";
-      let statusLabel = `Write at least ${min} words (${min - count} more needed)`;
+      let statusLabel = "Write at least " + min + " words (" + (min - count) + " more needed)";
       let barColor = "bg-amber-400";
 
       if (count >= min && count <= max) {
@@ -691,49 +733,44 @@
         barColor = "bg-emerald-400";
       } else if (count > max) {
         statusColor = "text-rose-300 bg-rose-500/15 border-rose-500/40";
-        statusLabel = `Too long! Trim ${count - max} word(s) to stay between ${min}–${max} words`;
+        statusLabel = "Too long! Trim " + (count - max) + " word(s) to stay between " + min + "–" + max + " words";
         barColor = "bg-rose-500";
       }
 
       const pct = Math.min(100, Math.round((count / max) * 100));
-      return `
-        <div class="mt-2 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl border ${statusColor}">
-          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
-            <span>📝 Words: <span class="text-base">${count}</span> / ${min}–${max}</span>
-          </div>
-          <span class="text-xs font-semibold">${statusLabel}</span>
-          <div class="w-full h-1.5 bg-slate-900/80 rounded-full overflow-hidden">
-            <div class="h-full ${barColor} transition-all duration-200" style="width: ${pct}%"></div>
-          </div>
-        </div>
-      `;
+      return (
+        '<div class="mt-2 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl border ' + statusColor + '">' +
+          '<div class="flex items-center gap-2 text-xs sm:text-sm font-bold">' +
+            '<span>📝 Words: <span class="text-base">' + count + '</span> / ' + min + '–' + max + '</span>' +
+          '</div>' +
+          '<span class="text-xs font-semibold">' + statusLabel + '</span>' +
+          '<div class="w-full h-1.5 bg-slate-900/80 rounded-full overflow-hidden">' +
+            '<div class="h-full ' + barColor + ' transition-all duration-200" style="width: ' + pct + '%"></div>' +
+          '</div>' +
+        '</div>'
+      );
     }
 
-    /**
-     * Insert sentence starter or vocabulary word into a target textarea cleanly
-     */
     function insertSnippet(textareaId, snippet, stateKey) {
       const el = document.getElementById(textareaId);
       if (!el) return;
       const current = el.value;
       const needsSpace = current.length > 0 && !/\s$/.test(current);
-      // If inserting a lowercase vocab word right after space, keep lowercase; if starter at start or after period, keep capitalized
       let textToInsert = snippet;
       const atSentenceStart = current.trim().length === 0 || /[.!?]\s*$/.test(current);
       if (!atSentenceStart && /^[A-Z][a-z]/.test(snippet) && !snippet.startsWith("I ") && !snippet.startsWith("I'")) {
         textToInsert = snippet.charAt(0).toLowerCase() + snippet.slice(1);
       }
-      const updated = current + (needsSpace ? " " : "") + textToInsert + (snippet.endsWith("...") ? " " : " ");
+      const updated = current + (needsSpace ? " " : "") + textToInsert + " ";
       el.value = updated;
       state[stateKey] = updated;
       saveState(false);
       el.focus();
-      // Trigger live input update
       el.dispatchEvent(new Event("input"));
     }
 
     /*************************************************************************
-     * VALIDATION LOGIC (Prevents skipping incomplete stages)
+     * VALIDATION LOGIC
      *************************************************************************/
     function validateStudentHeader() {
       const errors = [];
@@ -744,7 +781,7 @@
     }
 
     function validateStage(stageNum) {
-      const errors = [...validateStudentHeader()];
+      const errors = validateStudentHeader();
 
       if (stageNum === 1) {
         if (!state.movieTitle.trim()) errors.push("Write the name of the movie.");
@@ -756,23 +793,23 @@
 
       if (stageNum === 2) {
         const wc = countWords(state.synopsis);
-        if (wc < 40) errors.push(`Your movie synopsis has ${wc} words. Write at least 40 words (target: 40–60 words).`);
-        if (wc > 60) errors.push(`Your movie synopsis has ${wc} words. Shorten it to 60 words or fewer (target: 40–60 words).`);
+        if (wc < 40) errors.push("Your movie synopsis has " + wc + " words. Write at least 40 words (target: 40–60 words).");
+        if (wc > 60) errors.push("Your movie synopsis has " + wc + " words. Shorten it to 60 words or fewer (target: 40–60 words).");
       }
 
       if (stageNum === 3) {
         if (state.selectedFeatures.length < 3) {
-          errors.push(`Select at least 3 special features (you selected ${state.selectedFeatures.length}).`);
+          errors.push("Select at least 3 special features (you selected " + state.selectedFeatures.length + ").");
         }
         const wc = countWords(state.highlightsText);
-        if (wc < 30) errors.push(`Your highlights paragraph has ${wc} words. Write at least 30 words (target: 30–50 words).`);
-        if (wc > 50) errors.push(`Your highlights paragraph has ${wc} words. Shorten it to 50 words or fewer (target: 30–50 words).`);
+        if (wc < 30) errors.push("Your highlights paragraph has " + wc + " words. Write at least 30 words (target: 30–50 words).");
+        if (wc > 50) errors.push("Your highlights paragraph has " + wc + " words. Shorten it to 50 words or fewer (target: 30–50 words).");
       }
 
       if (stageNum === 4) {
         const wc = countWords(state.opinionText);
-        if (wc < 30) errors.push(`Your personal opinion has ${wc} words. Write at least 30 words (target: 30–40 words).`);
-        if (wc > 40) errors.push(`Your personal opinion has ${wc} words. Shorten it to 40 words or fewer (target: 30–40 words).`);
+        if (wc < 30) errors.push("Your personal opinion has " + wc + " words. Write at least 30 words (target: 30–40 words).");
+        if (wc > 40) errors.push("Your personal opinion has " + wc + " words. Shorten it to 40 words or fewer (target: 30–40 words).");
       }
 
       if (stageNum === 5) {
@@ -790,8 +827,8 @@
 
       if (stageNum === 6) {
         const wc = countWords(state.recommendationText);
-        if (wc < 20) errors.push(`Your recommendation has ${wc} words. Write at least 20 words (target: 20–30 words).`);
-        if (wc > 30) errors.push(`Your recommendation has ${wc} words. Shorten it to 30 words or fewer (target: 20–30 words).`);
+        if (wc < 20) errors.push("Your recommendation has " + wc + " words. Write at least 20 words (target: 20–30 words).");
+        if (wc > 30) errors.push("Your recommendation has " + wc + " words. Shorten it to 30 words or fewer (target: 20–30 words).");
       }
 
       return errors;
@@ -800,7 +837,7 @@
     function showValidationErrors(errors) {
       const banner = document.getElementById("validation-banner");
       const list = document.getElementById("validation-list");
-      list.innerHTML = errors.map(e => `<li>${escapeHtml(e)}</li>`).join("");
+      list.innerHTML = errors.map(function(e) { return "<li>" + escapeHtml(e) + "</li>"; }).join("");
       banner.classList.remove("hidden");
       banner.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -810,34 +847,38 @@
     }
 
     /*************************************************************************
-     * NAVIGATION & PROGRESS BAR RENDERING
+     * NAVIGATION & PROGRESS BAR
      *************************************************************************/
     function renderProgressBar() {
-      const current = STAGES.find(s => s.id === state.currentStage);
+      const current = STAGES.find(function(s) { return s.id === state.currentStage; });
       const pct = Math.round((state.currentStage / STAGES.length) * 100);
-      document.getElementById("progress-label").textContent = `Stage ${state.currentStage} of ${STAGES.length}: ${current.title}`;
-      document.getElementById("progress-percent").textContent = `${pct}% Complete`;
-      document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+      document.getElementById("progress-label").textContent = "Stage " + state.currentStage + " of " + STAGES.length + ": " + current.title;
+      document.getElementById("progress-percent").textContent = pct + "% Complete";
+      document.getElementById("progress-bar-fill").style.width = pct + "%";
 
       const pillsContainer = document.getElementById("stage-pills");
-      pillsContainer.innerHTML = STAGES.map(st => {
+      pillsContainer.innerHTML = STAGES.map(function(st) {
         const isCurrent = st.id === state.currentStage;
         const isPast = st.id < state.currentStage;
         let classes = "bg-cinema-bg border-cinema-border text-slate-400";
         if (isCurrent) classes = "bg-gradient-to-r from-cinema-purple to-cinema-red border-amber-400 text-white shadow-md scale-[1.02]";
         else if (isPast) classes = "bg-emerald-950/70 border-emerald-500/50 text-emerald-300 hover:bg-emerald-900/60";
 
-        return `
-          <button type="button" onclick="jumpToStage(${st.id})" class="flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl border text-[11px] sm:text-xs font-bold transition cursor-pointer ${classes}">
-            <span>${isPast ? "✓" : st.icon}</span>
-            <span class="hidden md:inline truncate">${st.short}</span>
-          </button>
-        `;
+        return (
+          '<button type="button" data-jump-stage="' + st.id + '" class="stage-pill-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl border text-[11px] sm:text-xs font-bold transition cursor-pointer ' + classes + '">' +
+            '<span>' + (isPast ? "✓" : st.icon) + '</span>' +
+            '<span class="hidden md:inline truncate">' + st.short + '</span>' +
+          '</button>'
+        );
       }).join("");
 
-      // Update bottom buttons
+      pillsContainer.querySelectorAll(".stage-pill-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          jumpToStage(Number(btn.dataset.jumpStage));
+        });
+      });
+
       const prevBtn = document.getElementById("btn-prev");
-      const nextBtn = document.getElementById("btn-next");
       const nextText = document.getElementById("btn-next-text");
       const bottomNav = document.getElementById("bottom-nav");
 
@@ -860,7 +901,6 @@
         return;
       }
 
-      // Validate every stage up to targetStage - 1 so students cannot skip required work
       for (let s = 1; s < targetStage; s++) {
         const errs = validateStage(s);
         if (errs.length > 0) {
@@ -878,37 +918,32 @@
     }
 
     /*************************************************************************
-     * POSTER RENDER HELPER (Uploaded Image OR Cinema Illustrated Card)
+     * POSTER RENDER HELPER
      *************************************************************************/
-    function renderPosterVisual(sizeClass = "h-64 w-44") {
+    function renderPosterVisual(sizeClass) {
+      const sz = sizeClass || "h-64 w-44";
       const titleDisplay = escapeHtml(state.movieTitle || "YOUR MOVIE TITLE");
       const genreDisplay = escapeHtml(state.genre || "FEATURE FILM");
 
       if (state.posterCustomDataUrl) {
-        return `
-          <div class="${sizeClass} rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-xl bg-slate-900 relative flex-shrink-0">
-            <img src="${state.posterCustomDataUrl}" alt="${titleDisplay} poster" class="w-full h-full object-cover" onerror="this.style.display='none'" />
-          </div>
-        `;
+        return (
+          '<div class="' + sz + ' rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-xl bg-slate-900 relative flex-shrink-0">' +
+            '<img src="' + state.posterCustomDataUrl + '" alt="' + titleDisplay + ' poster" class="w-full h-full object-cover" />' +
+          '</div>'
+        );
       }
 
-      const theme = POSTER_THEMES.find(t => t.id === state.posterTheme) || POSTER_THEMES[0];
-      return `
-        <div class="${sizeClass} rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-xl bg-gradient-to-b ${theme.bg} p-4 flex flex-col justify-between text-center relative flex-shrink-0">
-          <div class="text-[10px] font-extrabold uppercase tracking-widest ${theme.accent} border-b border-white/20 pb-1">
-            ★ ${genreDisplay} ★
-          </div>
-          <div class="my-auto py-2">
-            <div class="text-4xl sm:text-5xl mb-2 drop-shadow">${theme.emoji}</div>
-            <div class="font-cinema text-sm sm:text-base font-bold text-white leading-tight line-clamp-3 uppercase">
-              ${titleDisplay}
-            </div>
-          </div>
-          <div class="text-[9px] uppercase tracking-widest text-white/75 border-t border-white/20 pt-1">
-            Now Showing • Critic Edition
-          </div>
-        </div>
-      `;
+      const theme = POSTER_THEMES.find(function(t) { return t.id === state.posterTheme; }) || POSTER_THEMES[0];
+      return (
+        '<div class="' + sz + ' rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-xl bg-gradient-to-b ' + theme.bg + ' p-4 flex flex-col justify-between text-center relative flex-shrink-0">' +
+          '<div class="text-[10px] font-extrabold uppercase tracking-widest ' + theme.accent + ' border-b border-white/20 pb-1">★ ' + genreDisplay + ' ★</div>' +
+          '<div class="my-auto py-2">' +
+            '<div class="text-4xl sm:text-5xl mb-2 drop-shadow">' + theme.emoji + '</div>' +
+            '<div class="font-cinema text-sm sm:text-base font-bold text-white leading-tight uppercase">' + titleDisplay + '</div>' +
+          '</div>' +
+          '<div class="text-[9px] uppercase tracking-widest text-white/75 border-t border-white/20 pt-1">Now Showing • Critic Edition</div>' +
+        '</div>'
+      );
     }
 
     /*************************************************************************
@@ -918,7 +953,7 @@
       renderProgressBar();
       const container = document.getElementById("stage-container");
       container.classList.remove("stage-fade");
-      void container.offsetWidth; // trigger reflow for animation
+      void container.offsetWidth;
       container.classList.add("stage-fade");
 
       switch (state.currentStage) {
@@ -934,193 +969,155 @@
 
     /* ---------------- STAGE 1: CHOOSE YOUR MOVIE ---------------- */
     function renderStage1() {
-      return `
-        <div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
-          <!-- Stage Header -->
-          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-cinema-border pb-4">
-            <div>
-              <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-2">
-                Stage 1 of 6 • Movie Setup
-              </span>
-              <h2 class="text-2xl sm:text-3xl font-bold text-white">🍿 What movie are you reviewing?</h2>
-              <p class="text-sm sm:text-base text-slate-300 mt-1">Choose a movie you have watched and fill in its basic information.</p>
-            </div>
-            <button id="toggle-s1-example" type="button" class="px-4 py-2 rounded-xl bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer">
-              <span>👀</span>
-              <span>${state.showStage1Example ? "Hide Model Example" : "See Model Example"}</span>
-            </button>
-          </div>
+      const exampleBox = state.showStage1Example ? (
+        '<div class="rounded-2xl bg-purple-950/60 border border-purple-400/50 p-4 sm:p-5 text-sm space-y-2">' +
+          '<div class="font-bold text-amber-300 flex items-center gap-2"><span>🌟</span><span>Example: "Paddington" (Model Answers)</span></div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-200 text-xs sm:text-sm">' +
+            '<div><strong>1. Movie Name:</strong> Paddington</div>' +
+            '<div><strong>2. Type & Genre:</strong> Live-action (with CGI bear) • Comedy / Adventure</div>' +
+            '<div><strong>3. Main Characters:</strong> Paddington Bear, Mr. Brown, Mrs. Brown, Judy, and Jonathan</div>' +
+            '<div><strong>4. Setting:</strong> London, England (Windsor Gardens)</div>' +
+          '</div>' +
+        '</div>'
+      ) : "";
 
-          <!-- Toggleable A2 Example -->
-          ${state.showStage1Example ? `
-            <div class="rounded-2xl bg-purple-950/60 border border-purple-400/50 p-4 sm:p-5 text-sm space-y-2">
-              <div class="font-bold text-amber-300 flex items-center gap-2">
-                <span>🌟</span>
-                <span>Example: "Paddington" (Model Answers)</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-200 text-xs sm:text-sm">
-                <div><strong>1. Movie Name:</strong> Paddington</div>
-                <div><strong>2. Type & Genre:</strong> Live-action (with CGI bear) • Comedy / Adventure</div>
-                <div><strong>3. Main Characters:</strong> Paddington Bear, Mr. Brown, Mrs. Brown, Judy, and Jonathan</div>
-                <div><strong>4. Setting:</strong> London, England (Windsor Gardens)</div>
-              </div>
-            </div>
-          ` : ""}
+      const typeCards = [
+        { val: "Animated", icon: "🎨", desc: "Cartoons, 2D drawings, or 3D computer animation" },
+        { val: "Live-action", icon: "🎥", desc: "Real actors filmed with cameras" }
+      ].map(function(opt) {
+        const active = state.movieType === opt.val;
+        return (
+          '<button type="button" data-movie-type="' + opt.val + '" class="s1-type-btn text-left p-4 rounded-2xl border-2 transition cursor-pointer ' + (active ? "bg-purple-600/30 border-amber-400 shadow-lg" : "bg-cinema-bg border-cinema-border hover:border-purple-400/60") + '">' +
+            '<div class="flex items-center gap-2 font-bold text-base text-white">' +
+              '<span class="text-xl">' + opt.icon + '</span>' +
+              '<span>' + opt.val + '</span>' +
+              (active ? '<span class="ml-auto text-amber-300 text-sm">✓ Selected</span>' : '') +
+            '</div>' +
+            '<p class="text-xs text-slate-300 mt-1">' + opt.desc + '</p>' +
+          '</button>'
+        );
+      }).join("");
 
-          <!-- Main Two-Column Form + Poster Builder -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 space-y-5">
-              <!-- Q1: Movie Name -->
-              <div>
-                <label for="s1-title" class="block text-sm sm:text-base font-bold text-amber-300 mb-1.5">
-                  1. What is the name of the movie? <span class="text-rose-400">*</span>
-                </label>
-                <input id="s1-title" type="text" value="${escapeHtml(state.movieTitle)}" placeholder="e.g., Coco, Toy Story, Harry Potter, Spider-Man..." class="w-full rounded-xl bg-cinema-bg border border-cinema-border focus:border-amber-400 focus:outline-none px-4 py-3 text-base text-white" />
-              </div>
+      const genreButtons = GENRES.map(function(g) {
+        const active = state.genre === g.name;
+        return (
+          '<button type="button" data-genre="' + g.name + '" class="s1-genre-btn px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ' + (active ? "bg-amber-500 text-slate-950 border-amber-300 shadow-md" : "bg-cinema-bg text-slate-200 border-cinema-border hover:border-amber-400/50") + '">' +
+            '<span>' + g.icon + '</span>' +
+            '<span>' + g.name + '</span>' +
+          '</button>'
+        );
+      }).join("");
 
-              <!-- Q2: Animated or Live-Action -->
-              <div>
-                <label class="block text-sm sm:text-base font-bold text-amber-300 mb-2">
-                  2. Is it animated or live-action? <span class="text-rose-400">*</span>
-                </label>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  ${[
-                    { val: "Animated", icon: "🎨", desc: "Cartoons, 2D drawings, or 3D computer animation" },
-                    { val: "Live-action", icon: "🎥", desc: "Real actors filmed with cameras" }
-                  ].map(opt => {
-                    const active = state.movieType === opt.val;
-                    return `
-                      <button type="button" data-movie-type="${opt.val}" class="s1-type-btn text-left p-4 rounded-2xl border-2 transition cursor-pointer ${active ? "bg-purple-600/30 border-amber-400 shadow-lg" : "bg-cinema-bg border-cinema-border hover:border-purple-400/60"}">
-                        <div class="flex items-center gap-2 font-bold text-base text-white">
-                          <span class="text-xl">${opt.icon}</span>
-                          <span>${opt.val}</span>
-                          ${active ? '<span class="ml-auto text-amber-300 text-sm">✓ Selected</span>' : ""}
-                        </div>
-                        <p class="text-xs text-slate-300 mt-1">${opt.desc}</p>
-                      </button>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
+      const themeButtons = POSTER_THEMES.map(function(t) {
+        const active = !state.posterCustomDataUrl && state.posterTheme === t.id;
+        return (
+          '<button type="button" data-poster-theme="' + t.id + '" class="s1-theme-btn px-2 py-1.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ' + (active ? "bg-purple-600 text-white border-amber-400" : "bg-cinema-bg text-slate-300 border-cinema-border hover:border-purple-400") + '">' +
+            t.label +
+          '</button>'
+        );
+      }).join("");
 
-              <!-- Genre Selection -->
-              <div>
-                <label class="block text-sm sm:text-base font-bold text-amber-300 mb-2">
-                  Choose the movie genre: <span class="text-rose-400">*</span>
-                </label>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  ${GENRES.map(g => {
-                    const active = state.genre === g.name;
-                    return `
-                      <button type="button" data-genre="${g.name}" class="s1-genre-btn px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${active ? "bg-amber-500 text-slate-950 border-amber-300 shadow-md" : "bg-cinema-bg text-slate-200 border-cinema-border hover:border-amber-400/50"}">
-                        <span>${g.icon}</span>
-                        <span>${g.name}</span>
-                      </button>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
-
-              <!-- Q3: Main Characters -->
-              <div>
-                <label for="s1-characters" class="block text-sm sm:text-base font-bold text-amber-300 mb-1.5">
-                  3. Who are the main characters? <span class="text-rose-400">*</span>
-                </label>
-                <input id="s1-characters" type="text" value="${escapeHtml(state.mainCharacters)}" placeholder="e.g., Woody, Buzz Lightyear, and Andy" class="w-full rounded-xl bg-cinema-bg border border-cinema-border focus:border-amber-400 focus:outline-none px-4 py-3 text-base text-white" />
-              </div>
-
-              <!-- Q4: Setting -->
-              <div>
-                <label for="s1-setting" class="block text-sm sm:text-base font-bold text-amber-300 mb-1.5">
-                  4. Where does the story take place? <span class="text-rose-400">*</span>
-                </label>
-                <input id="s1-setting" type="text" value="${escapeHtml(state.setting)}" placeholder="e.g., In a magical school in Scotland / In a big city" class="w-full rounded-xl bg-cinema-bg border border-cinema-border focus:border-amber-400 focus:outline-none px-4 py-3 text-base text-white" />
-              </div>
-            </div>
-
-            <!-- Right Column: Interactive Movie Poster Creator / Uploader -->
-            <div class="bg-cinema-panel border border-cinema-border rounded-2xl p-4 flex flex-col items-center justify-between space-y-4">
-              <div class="text-center">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">🎞️ Movie Poster Preview</h3>
-                <p class="text-xs text-slate-300">Pick a poster theme or upload an image</p>
-              </div>
-
-              <div id="s1-poster-preview">
-                ${renderPosterVisual("h-60 w-44")}
-              </div>
-
-              <!-- Theme Selector -->
-              <div class="w-full">
-                <p class="text-xs font-semibold text-slate-300 mb-1.5 text-center">Choose a cinema poster style:</p>
-                <div class="grid grid-cols-3 gap-1.5">
-                  ${POSTER_THEMES.map(t => `
-                    <button type="button" data-poster-theme="${t.id}" class="s1-theme-btn px-2 py-1.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ${!state.posterCustomDataUrl && state.posterTheme === t.id ? "bg-purple-600 text-white border-amber-400" : "bg-cinema-bg text-slate-300 border-cinema-border hover:border-purple-400"}">
-                      ${t.label}
-                    </button>
-                  `).join("")}
-                </div>
-              </div>
-
-              <!-- Image Upload -->
-              <div class="w-full pt-1 border-t border-cinema-border text-center">
-                <label for="s1-poster-upload" class="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 text-xs font-bold cursor-pointer transition">
-                  <span>🖼️</span>
-                  <span>Upload Poster Image (Optional)</span>
-                </label>
-                <input id="s1-poster-upload" type="file" accept="image/*" class="hidden" />
-                ${state.posterCustomDataUrl ? `
-                  <button id="s1-remove-poster" type="button" class="mt-1.5 text-xs text-rose-400 hover:underline cursor-pointer">
-                    Remove uploaded image
-                  </button>
-                ` : ""}
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
+      return (
+        '<div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">' +
+          '<div class="flex flex-wrap items-start justify-between gap-4 border-b border-cinema-border pb-4">' +
+            '<div>' +
+              '<span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-2">Stage 1 of 6 • Movie Setup</span>' +
+              '<h2 class="text-2xl sm:text-3xl font-bold text-white">🍿 What movie are you reviewing?</h2>' +
+              '<p class="text-sm sm:text-base text-slate-300 mt-1">Choose a movie you have watched and fill in its basic information.</p>' +
+            '</div>' +
+            '<button id="toggle-s1-example" type="button" class="px-4 py-2 rounded-xl bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer">' +
+              '<span>👀</span>' +
+              '<span>' + (state.showStage1Example ? "Hide Model Example" : "See Model Example") + '</span>' +
+            '</button>' +
+          '</div>' +
+          exampleBox +
+          '<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">' +
+            '<div class="lg:col-span-2 space-y-5">' +
+              '<div>' +
+                '<label for="s1-title" class="block text-sm sm:text-base font-bold text-amber-300 mb-1.5">1. What is the name of the movie? <span class="text-rose-400">*</span></label>' +
+                '<input id="s1-title" type="text" value="' + escapeHtml(state.movieTitle) + '" placeholder="e.g., Coco, Toy Story, Harry Potter, Spider-Man..." class="w-full rounded-xl bg-cinema-bg border border-cinema-border focus:border-amber-400 focus:outline-none px-4 py-3 text-base text-white" />' +
+              '</div>' +
+              '<div>' +
+                '<label class="block text-sm sm:text-base font-bold text-amber-300 mb-2">2. Is it animated or live-action? <span class="text-rose-400">*</span></label>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + typeCards + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<label class="block text-sm sm:text-base font-bold text-amber-300 mb-2">Choose the movie genre: <span class="text-rose-400">*</span></label>' +
+                '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">' + genreButtons + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<label for="s1-characters" class="block text-sm sm:text-base font-bold text-amber-300 mb-1.5">3. Who are the main characters? <span class="text-rose-400">*</span></label>' +
+                '<input id="s1-characters" type="text" value="' + escapeHtml(state.mainCharacters) + '" placeholder="e.g., Woody, Buzz Lightyear, and Andy" class="w-full rounded-xl bg-cinema-bg border border-cinema-border focus:border-amber-400 focus:outline-none px-4 py-3 text-base text-white" />' +
+              '</div>' +
+              '<div>' +
+                '<label for="s1-setting" class="block text-sm sm:text-base font-bold text-amber-300 mb-1.5">4. Where does the story take place? <span class="text-rose-400">*</span></label>' +
+                '<input id="s1-setting" type="text" value="' + escapeHtml(state.setting) + '" placeholder="e.g., In a magical school in Scotland / In a big city" class="w-full rounded-xl bg-cinema-bg border border-cinema-border focus:border-amber-400 focus:outline-none px-4 py-3 text-base text-white" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="bg-cinema-panel border border-cinema-border rounded-2xl p-4 flex flex-col items-center justify-between space-y-4">' +
+              '<div class="text-center">' +
+                '<h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">🎞️ Movie Poster Preview</h3>' +
+                '<p class="text-xs text-slate-300">Pick a poster theme or upload an image</p>' +
+              '</div>' +
+              '<div id="s1-poster-preview">' + renderPosterVisual("h-60 w-44") + '</div>' +
+              '<div class="w-full">' +
+                '<p class="text-xs font-semibold text-slate-300 mb-1.5 text-center">Choose a cinema poster style:</p>' +
+                '<div class="grid grid-cols-3 gap-1.5">' + themeButtons + '</div>' +
+              '</div>' +
+              '<div class="w-full pt-1 border-t border-cinema-border text-center">' +
+                '<label for="s1-poster-upload" class="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 text-xs font-bold cursor-pointer transition">' +
+                  '<span>🖼️</span><span>Upload Poster Image (Optional)</span>' +
+                '</label>' +
+                '<input id="s1-poster-upload" type="file" accept="image/*" class="hidden" />' +
+                (state.posterCustomDataUrl ? '<button id="s1-remove-poster" type="button" class="mt-1.5 text-xs text-rose-400 hover:underline cursor-pointer">Remove uploaded image</button>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
     }
 
     function bindStage1Events() {
-      document.getElementById("toggle-s1-example")?.addEventListener("click", () => {
+      document.getElementById("toggle-s1-example")?.addEventListener("click", function() {
         state.showStage1Example = !state.showStage1Example;
         renderCurrentStage();
       });
 
-      document.getElementById("s1-title")?.addEventListener("input", (e) => {
+      document.getElementById("s1-title")?.addEventListener("input", function(e) {
         state.movieTitle = e.target.value;
         saveState(false);
         const preview = document.getElementById("s1-poster-preview");
         if (preview) preview.innerHTML = renderPosterVisual("h-60 w-44");
       });
 
-      document.querySelectorAll(".s1-type-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
+      document.querySelectorAll(".s1-type-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
           state.movieType = btn.dataset.movieType;
           saveState(false);
           renderCurrentStage();
         });
       });
 
-      document.querySelectorAll(".s1-genre-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
+      document.querySelectorAll(".s1-genre-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
           state.genre = btn.dataset.genre;
           saveState(false);
           renderCurrentStage();
         });
       });
 
-      document.getElementById("s1-characters")?.addEventListener("input", (e) => {
+      document.getElementById("s1-characters")?.addEventListener("input", function(e) {
         state.mainCharacters = e.target.value;
         saveState(false);
       });
 
-      document.getElementById("s1-setting")?.addEventListener("input", (e) => {
+      document.getElementById("s1-setting")?.addEventListener("input", function(e) {
         state.setting = e.target.value;
         saveState(false);
       });
 
-      document.querySelectorAll(".s1-theme-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
+      document.querySelectorAll(".s1-theme-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
           state.posterTheme = btn.dataset.posterTheme;
           state.posterCustomDataUrl = "";
           saveState(false);
@@ -1128,8 +1125,8 @@
         });
       });
 
-      document.getElementById("s1-poster-upload")?.addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
+      document.getElementById("s1-poster-upload")?.addEventListener("change", function(e) {
+        const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = function(evt) {
@@ -1141,7 +1138,7 @@
         reader.readAsDataURL(file);
       });
 
-      document.getElementById("s1-remove-poster")?.addEventListener("click", () => {
+      document.getElementById("s1-remove-poster")?.addEventListener("click", function() {
         state.posterCustomDataUrl = "";
         saveState(false);
         renderCurrentStage();
@@ -1160,93 +1157,85 @@
         "The main problem is..."
       ];
 
-      return `
-        <div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
-          <div class="border-b border-cinema-border pb-4">
-            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/40 mb-2">
-              Stage 2 of 6 • Story Summary
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">🎥 What is the movie about?</h2>
-            <p class="text-sm sm:text-base text-slate-300 mt-1">
-              A <strong class="text-amber-300">synopsis</strong> is a short description of the story. Tell the reader who the hero is and what happens—<span class="underline decoration-rose-400">without spoiling the ending!</span>
-            </p>
-          </div>
+      const checklistHtml = [
+        { key: "who", q: "Who is the main character?" },
+        { key: "where", q: "Where does the story happen?" },
+        { key: "problem", q: "What is the main problem or adventure?" },
+        { key: "events", q: "What happens in the story?" }
+      ].map(function(item) {
+        const checked = !!state.synopsisChecklist[item.key];
+        return (
+          '<label class="flex items-center gap-2.5 p-2 rounded-xl bg-cinema-bg/70 border border-cinema-border cursor-pointer hover:border-amber-400/40 text-sm">' +
+            '<input type="checkbox" data-syn-check="' + item.key + '" ' + (checked ? "checked" : "") + ' class="w-4 h-4 accent-amber-400 rounded" />' +
+            '<span class="' + (checked ? "line-through text-slate-400" : "text-slate-100") + '">' + item.q + '</span>' +
+          '</label>'
+        );
+      }).join("");
 
-          <!-- Guiding Questions & A2 Model Example Grid -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- Guiding Questions Checklist -->
-            <div class="bg-cinema-panel border border-cinema-border rounded-2xl p-4 space-y-2.5">
-              <h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">🧭 Guiding Questions (Click to check off)</h3>
-              <p class="text-xs text-slate-300">Make sure your synopsis answers these 4 questions:</p>
-              ${[
-                { key: "who", q: "Who is the main character?" },
-                { key: "where", q: "Where does the story happen?" },
-                { key: "problem", q: "What is the main problem or adventure?" },
-                { key: "events", q: "What happens in the story?" }
-              ].map(item => `
-                <label class="flex items-center gap-2.5 p-2 rounded-xl bg-cinema-bg/70 border border-cinema-border cursor-pointer hover:border-amber-400/40 text-sm">
-                  <input type="checkbox" data-syn-check="${item.key}" ${state.synopsisChecklist[item.key] ? "checked" : ""} class="w-4 h-4 accent-amber-400 rounded" />
-                  <span class="${state.synopsisChecklist[item.key] ? "line-through text-slate-400" : "text-slate-100"}">${item.q}</span>
-                </label>
-              `).join("")}
-            </div>
+      const startersHtml = starters.map(function(st) {
+        return '<button type="button" data-snippet="' + escapeHtml(st) + '" class="s2-starter-btn px-3 py-1.5 rounded-xl bg-cinema-panel hover:bg-purple-600/40 text-purple-100 border border-purple-400/40 text-xs sm:text-sm font-semibold transition cursor-pointer">+ ' + escapeHtml(st) + '</button>';
+      }).join("");
 
-            <!-- Model A2 Synopsis -->
-            <div class="bg-purple-950/50 border border-purple-400/40 rounded-2xl p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">📖 A2 Model Synopsis (51 words)</h3>
-                <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">Present Simple</span>
-              </div>
-              <p class="text-sm text-slate-100 leading-relaxed bg-cinema-bg/70 p-3 rounded-xl border border-purple-500/30">
-                "The movie <strong class="text-amber-300">is</strong> about a polite little bear named Paddington. He <strong class="text-amber-300">travels</strong> from Peru to London <strong class="text-sky-300">because</strong> he <strong class="text-amber-300">needs</strong> a new home. A kind family <strong class="text-amber-300">finds</strong> him at the train station. <strong class="text-sky-300">However</strong>, a museum director <strong class="text-amber-300">wants</strong> to catch him, <strong class="text-sky-300">so</strong> Paddington <strong class="text-amber-300">has</strong> a big adventure."
-              </p>
-              <p class="text-xs text-purple-200">
-                💡 <strong>Grammar Tip:</strong> Use <span class="text-amber-300 font-semibold">Present Simple</span> (<em>is, travels, finds</em>) to describe movie plots!
-              </p>
-            </div>
-          </div>
-
-          <!-- Clickable Sentence Starters -->
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">✨ Click a Sentence Starter to add it to your box:</p>
-            <div class="flex flex-wrap gap-2">
-              ${starters.map(st => `
-                <button type="button" onclick="insertSnippet('s2-textarea', '${st.replace(/'/g, "\\'")}', 'synopsis')" class="px-3 py-1.5 rounded-xl bg-cinema-panel hover:bg-purple-600/40 text-purple-100 border border-purple-400/40 text-xs sm:text-sm font-semibold transition cursor-pointer">
-                  + ${escapeHtml(st)}
-                </button>
-              `).join("")}
-            </div>
-          </div>
-
-          <!-- Writing Textarea -->
-          <div>
-            <label for="s2-textarea" class="block text-sm sm:text-base font-bold text-white mb-2">
-              ✍️ Write your movie synopsis (40–60 words): <span class="text-rose-400">*</span>
-            </label>
-            <textarea id="s2-textarea" rows="5" placeholder="Write your 40–60 word synopsis here..." class="w-full rounded-2xl bg-cinema-bg border-2 border-cinema-border focus:border-amber-400 focus:outline-none p-4 text-base text-white leading-relaxed">${escapeHtml(state.synopsis)}</textarea>
-            <div id="s2-word-meter">${renderWordMeter(wc, 40, 60)}</div>
-            <div id="s2-feedback">${renderWritingFeedbackBox(state.synopsis, "synopsis")}</div>
-          </div>
-        </div>
-      `;
+      return (
+        '<div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">' +
+          '<div class="border-b border-cinema-border pb-4">' +
+            '<span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/40 mb-2">Stage 2 of 6 • Story Summary</span>' +
+            '<h2 class="text-2xl sm:text-3xl font-bold text-white">🎥 What is the movie about?</h2>' +
+            '<p class="text-sm sm:text-base text-slate-300 mt-1">A <strong class="text-amber-300">synopsis</strong> is a short description of the story. Tell the reader who the hero is and what happens—<span class="underline decoration-rose-400">without spoiling the ending!</span></p>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">' +
+            '<div class="bg-cinema-panel border border-cinema-border rounded-2xl p-4 space-y-2.5">' +
+              '<h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">🧭 Guiding Questions (Click to check off)</h3>' +
+              '<p class="text-xs text-slate-300">Make sure your synopsis answers these 4 questions:</p>' +
+              checklistHtml +
+            '</div>' +
+            '<div class="bg-purple-950/50 border border-purple-400/40 rounded-2xl p-4 space-y-2">' +
+              '<div class="flex items-center justify-between">' +
+                '<h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">📖 A2 Model Synopsis (51 words)</h3>' +
+                '<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">Present Simple</span>' +
+              '</div>' +
+              '<p class="text-sm text-slate-100 leading-relaxed bg-cinema-bg/70 p-3 rounded-xl border border-purple-500/30">' +
+                '"The movie <strong class="text-amber-300">is</strong> about a polite little bear named Paddington. He <strong class="text-amber-300">travels</strong> from Peru to London <strong class="text-sky-300">because</strong> he <strong class="text-amber-300">needs</strong> a new home. A kind family <strong class="text-amber-300">finds</strong> him at the train station. <strong class="text-sky-300">However</strong>, a museum director <strong class="text-amber-300">wants</strong> to catch him, <strong class="text-sky-300">so</strong> Paddington <strong class="text-amber-300">has</strong> a big adventure."' +
+              '</p>' +
+              '<p class="text-xs text-purple-200">💡 <strong>Grammar Tip:</strong> Use <span class="text-amber-300 font-semibold">Present Simple</span> (<em>is, travels, finds</em>) to describe movie plots!</p>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">✨ Click a Sentence Starter to add it to your box:</p>' +
+            '<div class="flex flex-wrap gap-2">' + startersHtml + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<label for="s2-textarea" class="block text-sm sm:text-base font-bold text-white mb-2">✍️ Write your movie synopsis (40–60 words): <span class="text-rose-400">*</span></label>' +
+            '<textarea id="s2-textarea" rows="5" placeholder="Write your 40–60 word synopsis here..." class="w-full rounded-2xl bg-cinema-bg border-2 border-cinema-border focus:border-amber-400 focus:outline-none p-4 text-base text-white leading-relaxed">' + escapeHtml(state.synopsis) + '</textarea>' +
+            '<div id="s2-word-meter">' + renderWordMeter(wc, 40, 60) + '</div>' +
+            '<div id="s2-feedback">' + renderWritingFeedbackBox(state.synopsis) + '</div>' +
+          '</div>' +
+        '</div>'
+      );
     }
 
     function bindStage2Events() {
-      document.querySelectorAll("[data-syn-check]").forEach(cb => {
-        cb.addEventListener("change", (e) => {
+      document.querySelectorAll("[data-syn-check]").forEach(function(cb) {
+        cb.addEventListener("change", function(e) {
           state.synopsisChecklist[e.target.dataset.synCheck] = e.target.checked;
           saveState(false);
           renderCurrentStage();
         });
       });
 
+      document.querySelectorAll(".s2-starter-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          insertSnippet("s2-textarea", btn.dataset.snippet, "synopsis");
+        });
+      });
+
       const ta = document.getElementById("s2-textarea");
-      ta?.addEventListener("input", (e) => {
+      ta?.addEventListener("input", function(e) {
         state.synopsis = e.target.value;
         saveState(false);
         const wc = countWords(state.synopsis);
         document.getElementById("s2-word-meter").innerHTML = renderWordMeter(wc, 40, 60);
-        document.getElementById("s2-feedback").innerHTML = renderWritingFeedbackBox(state.synopsis, "synopsis");
+        document.getElementById("s2-feedback").innerHTML = renderWritingFeedbackBox(state.synopsis);
       });
     }
 
@@ -1261,109 +1250,88 @@
         "My favourite scene was..."
       ];
 
-      return `
-        <div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
-          <div class="border-b border-cinema-border pb-4">
-            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-2">
-              Stage 3 of 6 • Movie Highlights
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">⭐ What makes this movie special?</h2>
-            <p class="text-sm sm:text-base text-slate-300 mt-1">
-              Select <strong class="text-amber-300">at least THREE (3)</strong> interesting features, then write a 30–50 word paragraph explaining what you liked!
-            </p>
-          </div>
+      const featureCardsHtml = HIGHLIGHT_FEATURES.map(function(feat) {
+        const selected = state.selectedFeatures.includes(feat.id);
+        return (
+          '<button type="button" data-feature="' + escapeHtml(feat.id) + '" class="s3-feat-card p-3 rounded-2xl border-2 text-left transition cursor-pointer ' + (selected ? "bg-purple-600/35 border-amber-400 text-white shadow-lg" : "bg-cinema-bg border-cinema-border text-slate-300 hover:border-purple-400/60") + '">' +
+            '<div class="flex items-center justify-between mb-1">' +
+              '<span class="text-xl">' + feat.icon + '</span>' +
+              '<span class="text-xs font-bold ' + (selected ? "text-amber-300" : "text-slate-500") + '">' + (selected ? "✓" : "+") + '</span>' +
+            '</div>' +
+            '<div class="font-bold text-xs sm:text-sm">' + escapeHtml(feat.id) + '</div>' +
+          '</button>'
+        );
+      }).join("");
 
-          <!-- Interactive Feature Cards (Minimum 3) -->
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">
-                1. Pick at least 3 features (${state.selectedFeatures.length} selected):
-              </span>
-              <span class="text-xs font-bold ${state.selectedFeatures.length >= 3 ? "text-emerald-300" : "text-rose-300"}">
-                ${state.selectedFeatures.length >= 3 ? "✓ Minimum 3 reached!" : `Select ${3 - state.selectedFeatures.length} more`}
-              </span>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              ${HIGHLIGHT_FEATURES.map(feat => {
-                const selected = state.selectedFeatures.includes(feat.id);
-                return `
-                  <button type="button" data-feature="${feat.id}" class="s3-feat-card p-3 rounded-2xl border-2 text-left transition cursor-pointer ${selected ? "bg-purple-600/35 border-amber-400 text-white shadow-lg" : "bg-cinema-bg border-cinema-border text-slate-300 hover:border-purple-400/60"}">
-                    <div class="flex items-center justify-between mb-1">
-                      <span class="text-xl">${feat.icon}</span>
-                      <span class="text-xs font-bold ${selected ? "text-amber-300" : "text-slate-500"}">${selected ? "✓" : "+"}</span>
-                    </div>
-                    <div class="font-bold text-xs sm:text-sm">${feat.id}</div>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
+      const notesHtml = state.selectedFeatures.length > 0 ? (
+        '<div class="bg-cinema-panel border border-cinema-border rounded-2xl p-4 space-y-3">' +
+          '<h3 class="text-xs font-bold uppercase tracking-wider text-purple-300">💡 Brainstorming Questions for Your Selected Features:</h3>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+            state.selectedFeatures.map(function(fName) {
+              const meta = HIGHLIGHT_FEATURES.find(function(x) { return x.id === fName; });
+              return (
+                '<div class="bg-cinema-bg/80 border border-cinema-border rounded-xl p-3">' +
+                  '<div class="text-xs font-bold text-amber-300 mb-1">' + (meta ? meta.icon : "⭐") + ' ' + escapeHtml(fName) + '</div>' +
+                  '<p class="text-[11px] text-slate-300 mb-1.5">Ask yourself: <em>What did you like about it? Why was it interesting?</em></p>' +
+                  '<input type="text" data-feat-note="' + escapeHtml(fName) + '" value="' + escapeHtml(state.featureNotes[fName] || "") + '" placeholder="Quick idea note (optional)..." class="w-full rounded-lg bg-cinema-panel border border-cinema-border px-2.5 py-1.5 text-xs text-white focus:border-amber-400 focus:outline-none" />' +
+                '</div>'
+              );
+            }).join("") +
+          '</div>' +
+        '</div>'
+      ) : "";
 
-          <!-- Dynamic Reflection Prompts for Selected Features -->
-          ${state.selectedFeatures.length > 0 ? `
-            <div class="bg-cinema-panel border border-cinema-border rounded-2xl p-4 space-y-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-purple-300">
-                💡 Brainstorming Questions for Your Selected Features:
-              </h3>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                ${state.selectedFeatures.map(fName => {
-                  const meta = HIGHLIGHT_FEATURES.find(x => x.id === fName);
-                  return `
-                    <div class="bg-cinema-bg/80 border border-cinema-border rounded-xl p-3">
-                      <div class="text-xs font-bold text-amber-300 mb-1">${meta ? meta.icon : "⭐"} ${escapeHtml(fName)}</div>
-                      <p class="text-[11px] text-slate-300 mb-1.5">Ask yourself: <em>What did you like about it? Why was it interesting?</em></p>
-                      <input type="text" data-feat-note="${escapeHtml(fName)}" value="${escapeHtml(state.featureNotes[fName] || "")}" placeholder="Quick idea note (optional)..." class="w-full rounded-lg bg-cinema-panel border border-cinema-border px-2.5 py-1.5 text-xs text-white focus:border-amber-400 focus:outline-none" />
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          ` : ""}
+      const vocabHtml = VOCAB_BANK.map(function(word) {
+        return '<button type="button" data-snippet="' + word + '" class="s3-snippet-btn px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-700/50 text-emerald-200 border border-emerald-500/40 text-xs font-semibold cursor-pointer">+ ' + word + '</button>';
+      }).join("");
 
-          <!-- Vocabulary Bank & Sentence Starters -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="bg-cinema-bg/80 border border-cinema-border rounded-2xl p-3.5">
-              <p class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2">📚 A2 Adjective Word Bank (Click to insert):</p>
-              <div class="flex flex-wrap gap-1.5">
-                ${VOCAB_BANK.map(word => `
-                  <button type="button" onclick="insertSnippet('s3-textarea', '${word}', 'highlightsText')" class="px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-700/50 text-emerald-200 border border-emerald-500/40 text-xs font-semibold cursor-pointer">
-                    + ${word}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
+      const startersHtml = starters.map(function(st) {
+        return '<button type="button" data-snippet="' + escapeHtml(st) + '" class="s3-snippet-btn px-2.5 py-1 rounded-lg bg-purple-950/70 hover:bg-purple-700/50 text-purple-200 border border-purple-500/40 text-xs font-semibold cursor-pointer">+ ' + escapeHtml(st) + '</button>';
+      }).join("");
 
-            <div class="bg-cinema-bg/80 border border-cinema-border rounded-2xl p-3.5">
-              <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">✨ Sentence Starters (Click to insert):</p>
-              <div class="flex flex-wrap gap-1.5">
-                ${starters.map(st => `
-                  <button type="button" onclick="insertSnippet('s3-textarea', '${st.replace(/'/g, "\\'")}', 'highlightsText')" class="px-2.5 py-1 rounded-lg bg-purple-950/70 hover:bg-purple-700/50 text-purple-200 border border-purple-500/40 text-xs font-semibold cursor-pointer">
-                    + ${escapeHtml(st)}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-
-          <!-- Highlights Writing Box -->
-          <div>
-            <label for="s3-textarea" class="block text-sm sm:text-base font-bold text-white mb-2">
-              ✍️ Write about your selected movie highlights (30–50 words): <span class="text-rose-400">*</span>
-            </label>
-            <textarea id="s3-textarea" rows="4" placeholder="Describe the features you selected and why they were special..." class="w-full rounded-2xl bg-cinema-bg border-2 border-cinema-border focus:border-amber-400 focus:outline-none p-4 text-base text-white leading-relaxed">${escapeHtml(state.highlightsText)}</textarea>
-            <div id="s3-word-meter">${renderWordMeter(wc, 30, 50)}</div>
-            <div id="s3-feedback">${renderWritingFeedbackBox(state.highlightsText, "highlights")}</div>
-          </div>
-        </div>
-      `;
+      return (
+        '<div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">' +
+          '<div class="border-b border-cinema-border pb-4">' +
+            '<span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-2">Stage 3 of 6 • Movie Highlights</span>' +
+            '<h2 class="text-2xl sm:text-3xl font-bold text-white">⭐ What makes this movie special?</h2>' +
+            '<p class="text-sm sm:text-base text-slate-300 mt-1">Select <strong class="text-amber-300">at least THREE (3)</strong> interesting features, then write a 30–50 word paragraph explaining what you liked!</p>' +
+          '</div>' +
+          '<div>' +
+            '<div class="flex items-center justify-between mb-2">' +
+              '<span class="text-xs font-bold uppercase tracking-wider text-amber-300">1. Pick at least 3 features (' + state.selectedFeatures.length + ' selected):</span>' +
+              '<span class="text-xs font-bold ' + (state.selectedFeatures.length >= 3 ? "text-emerald-300" : "text-rose-300") + '">' +
+                (state.selectedFeatures.length >= 3 ? "✓ Minimum 3 reached!" : "Select " + (3 - state.selectedFeatures.length) + " more") +
+              '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">' + featureCardsHtml + '</div>' +
+          '</div>' +
+          notesHtml +
+          '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">' +
+            '<div class="bg-cinema-bg/80 border border-cinema-border rounded-2xl p-3.5">' +
+              '<p class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2">📚 A2 Adjective Word Bank (Click to insert):</p>' +
+              '<div class="flex flex-wrap gap-1.5">' + vocabHtml + '</div>' +
+            '</div>' +
+            '<div class="bg-cinema-bg/80 border border-cinema-border rounded-2xl p-3.5">' +
+              '<p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">✨ Sentence Starters (Click to insert):</p>' +
+              '<div class="flex flex-wrap gap-1.5">' + startersHtml + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<label for="s3-textarea" class="block text-sm sm:text-base font-bold text-white mb-2">✍️ Write about your selected movie highlights (30–50 words): <span class="text-rose-400">*</span></label>' +
+            '<textarea id="s3-textarea" rows="4" placeholder="Describe the features you selected and why they were special..." class="w-full rounded-2xl bg-cinema-bg border-2 border-cinema-border focus:border-amber-400 focus:outline-none p-4 text-base text-white leading-relaxed">' + escapeHtml(state.highlightsText) + '</textarea>' +
+            '<div id="s3-word-meter">' + renderWordMeter(wc, 30, 50) + '</div>' +
+            '<div id="s3-feedback">' + renderWritingFeedbackBox(state.highlightsText) + '</div>' +
+          '</div>' +
+        '</div>'
+      );
     }
 
     function bindStage3Events() {
-      document.querySelectorAll(".s3-feat-card").forEach(card => {
-        card.addEventListener("click", () => {
+      document.querySelectorAll(".s3-feat-card").forEach(function(card) {
+        card.addEventListener("click", function() {
           const feat = card.dataset.feature;
           if (state.selectedFeatures.includes(feat)) {
-            state.selectedFeatures = state.selectedFeatures.filter(f => f !== feat);
+            state.selectedFeatures = state.selectedFeatures.filter(function(f) { return f !== feat; });
           } else {
             state.selectedFeatures.push(feat);
           }
@@ -1372,20 +1340,26 @@
         });
       });
 
-      document.querySelectorAll("[data-feat-note]").forEach(inp => {
-        inp.addEventListener("input", (e) => {
+      document.querySelectorAll("[data-feat-note]").forEach(function(inp) {
+        inp.addEventListener("input", function(e) {
           state.featureNotes[e.target.dataset.featNote] = e.target.value;
           saveState(false);
         });
       });
 
+      document.querySelectorAll(".s3-snippet-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          insertSnippet("s3-textarea", btn.dataset.snippet, "highlightsText");
+        });
+      });
+
       const ta = document.getElementById("s3-textarea");
-      ta?.addEventListener("input", (e) => {
+      ta?.addEventListener("input", function(e) {
         state.highlightsText = e.target.value;
         saveState(false);
         const wc = countWords(state.highlightsText);
         document.getElementById("s3-word-meter").innerHTML = renderWordMeter(wc, 30, 50);
-        document.getElementById("s3-feedback").innerHTML = renderWritingFeedbackBox(state.highlightsText, "highlights");
+        document.getElementById("s3-feedback").innerHTML = renderWritingFeedbackBox(state.highlightsText);
       });
     }
 
@@ -1401,180 +1375,156 @@
         "I would watch it again because..."
       ];
 
-      // Check how many adjective matches are correct
       let correctMatches = 0;
-      ADJECTIVE_MATCH_PAIRS.forEach(p => {
+      ADJECTIVE_MATCH_PAIRS.forEach(function(p) {
         if (state.adjMatches[p.adj] === p.meaning) correctMatches++;
       });
 
-      return `
-        <div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
-          <div class="border-b border-cinema-border pb-4">
-            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40 mb-2">
-              Stage 4 of 6 • Personal Opinion
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">💭 What did you think of the movie?</h2>
-            <p class="text-sm sm:text-base text-slate-300 mt-1">Share your honest opinion and give reasons using <strong class="text-amber-300">because</strong>, <strong class="text-amber-300">but</strong>, or <strong class="text-amber-300">also</strong>.</p>
-          </div>
+      const matchRowsHtml = ADJECTIVE_MATCH_PAIRS.map(function(pair) {
+        const chosen = state.adjMatches[pair.adj] || "";
+        const isRight = chosen === pair.meaning;
+        const optionsHtml = ADJECTIVE_MATCH_PAIRS.map(function(opt) {
+          return '<option value="' + escapeHtml(opt.meaning) + '" ' + (chosen === opt.meaning ? "selected" : "") + '>' + escapeHtml(opt.meaning) + '</option>';
+        }).join("");
 
-          <!-- Guiding Questions + Mini Interactive Adjective Match-Up -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- 4 Opinion Questions -->
-            <div class="bg-cinema-panel border border-cinema-border rounded-2xl p-4 space-y-2.5">
-              <h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">🤔 Think About These 4 Questions:</h3>
-              <ol class="list-decimal list-inside space-y-2 text-sm text-slate-200">
-                <li><strong>Did you enjoy the movie?</strong></li>
-                <li><strong>What was your favourite part?</strong></li>
-                <li><strong>Was anything disappointing?</strong></li>
-                <li><strong>Would you watch it again? Why?</strong></li>
-              </ol>
-              <div class="pt-2 border-t border-cinema-border text-xs text-purple-200">
-                📘 <strong>Grammar Reminder:</strong> Use <strong>Past Simple</strong> (<em>enjoyed, liked, was, didn't like</em>) when talking about watching the movie!
-              </div>
-            </div>
+        return (
+          '<div class="flex items-center justify-between gap-2 bg-cinema-bg/80 p-2 rounded-xl border ' + (chosen ? (isRight ? "border-emerald-500/60" : "border-rose-500/60") : "border-cinema-border") + '">' +
+            '<span class="text-xs sm:text-sm font-bold text-amber-300 capitalize w-28">' + pair.adj + '</span>' +
+            '<select data-adj-match="' + pair.adj + '" class="flex-1 rounded-lg bg-cinema-panel border border-cinema-border px-2 py-1 text-xs text-white focus:outline-none">' +
+              '<option value="">-- Choose meaning --</option>' +
+              optionsHtml +
+            '</select>' +
+            '<span class="text-sm w-5 text-center">' + (chosen ? (isRight ? "✅" : "❌") : "") + '</span>' +
+          '</div>'
+        );
+      }).join("");
 
-            <!-- Mini Interactive Activity: Adjective Match-Up -->
-            <div class="bg-purple-950/50 border border-purple-400/40 rounded-2xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">🎮 Mini-Game: Adjective Match-Up!</h3>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${correctMatches === 5 ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-300"}">
-                  ${correctMatches}/5 Matched
-                </span>
-              </div>
-              <p class="text-xs text-slate-300">Match each movie adjective with its meaning:</p>
-              <div class="space-y-2">
-                ${ADJECTIVE_MATCH_PAIRS.map(pair => {
-                  const chosen = state.adjMatches[pair.adj] || "";
-                  const isRight = chosen === pair.meaning;
-                  return `
-                    <div class="flex items-center justify-between gap-2 bg-cinema-bg/80 p-2 rounded-xl border ${chosen ? (isRight ? "border-emerald-500/60" : "border-rose-500/60") : "border-cinema-border"}">
-                      <span class="text-xs sm:text-sm font-bold text-amber-300 capitalize w-28">${pair.adj}</span>
-                      <select data-adj-match="${pair.adj}" class="flex-1 rounded-lg bg-cinema-panel border border-cinema-border px-2 py-1 text-xs text-white focus:outline-none">
-                        <option value="">-- Choose meaning --</option>
-                        ${ADJECTIVE_MATCH_PAIRS.map(opt => `
-                          <option value="${escapeHtml(opt.meaning)}" ${chosen === opt.meaning ? "selected" : ""}>${escapeHtml(opt.meaning)}</option>
-                        `).join("")}
-                      </select>
-                      <span class="text-sm w-5 text-center">${chosen ? (isRight ? "✅" : "❌") : ""}</span>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          </div>
+      const expressionsHtml = expressions.map(function(exp) {
+        return '<button type="button" data-snippet="' + escapeHtml(exp) + '" class="s4-snippet-btn px-3 py-1.5 rounded-xl bg-cinema-panel hover:bg-rose-600/35 text-rose-100 border border-rose-400/40 text-xs sm:text-sm font-semibold transition cursor-pointer">+ ' + escapeHtml(exp) + '</button>';
+      }).join("");
 
-          <!-- Useful Expressions -->
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">✨ Useful Opinion Expressions (Click to add):</p>
-            <div class="flex flex-wrap gap-2">
-              ${expressions.map(exp => `
-                <button type="button" onclick="insertSnippet('s4-textarea', '${exp.replace(/'/g, "\\'")}', 'opinionText')" class="px-3 py-1.5 rounded-xl bg-cinema-panel hover:bg-rose-600/35 text-rose-100 border border-rose-400/40 text-xs sm:text-sm font-semibold transition cursor-pointer">
-                  + ${escapeHtml(exp)}
-                </button>
-              `).join("")}
-            </div>
-          </div>
-
-          <!-- Opinion Writing Box -->
-          <div>
-            <label for="s4-textarea" class="block text-sm sm:text-base font-bold text-white mb-2">
-              ✍️ Write your personal opinion (30–40 words): <span class="text-rose-400">*</span>
-            </label>
-            <textarea id="s4-textarea" rows="4" placeholder="Share what you liked, anything disappointing, and if you would watch it again..." class="w-full rounded-2xl bg-cinema-bg border-2 border-cinema-border focus:border-amber-400 focus:outline-none p-4 text-base text-white leading-relaxed">${escapeHtml(state.opinionText)}</textarea>
-            <div id="s4-word-meter">${renderWordMeter(wc, 30, 40)}</div>
-            <div id="s4-feedback">${renderWritingFeedbackBox(state.opinionText, "opinion")}</div>
-          </div>
-        </div>
-      `;
+      return (
+        '<div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">' +
+          '<div class="border-b border-cinema-border pb-4">' +
+            '<span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40 mb-2">Stage 4 of 6 • Personal Opinion</span>' +
+            '<h2 class="text-2xl sm:text-3xl font-bold text-white">💭 What did you think of the movie?</h2>' +
+            '<p class="text-sm sm:text-base text-slate-300 mt-1">Share your honest opinion and give reasons using <strong class="text-amber-300">because</strong>, <strong class="text-amber-300">but</strong>, or <strong class="text-amber-300">also</strong>.</p>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">' +
+            '<div class="bg-cinema-panel border border-cinema-border rounded-2xl p-4 space-y-2.5">' +
+              '<h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">🤔 Think About These 4 Questions:</h3>' +
+              '<ol class="list-decimal list-inside space-y-2 text-sm text-slate-200">' +
+                '<li><strong>Did you enjoy the movie?</strong></li>' +
+                '<li><strong>What was your favourite part?</strong></li>' +
+                '<li><strong>Was anything disappointing?</strong></li>' +
+                '<li><strong>Would you watch it again? Why?</strong></li>' +
+              '</ol>' +
+              '<div class="pt-2 border-t border-cinema-border text-xs text-purple-200">📘 <strong>Grammar Reminder:</strong> Use <strong>Past Simple</strong> (<em>enjoyed, liked, was, didn\'t like</em>) when talking about watching the movie!</div>' +
+            '</div>' +
+            '<div class="bg-purple-950/50 border border-purple-400/40 rounded-2xl p-4 space-y-2.5">' +
+              '<div class="flex items-center justify-between">' +
+                '<h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">🎮 Mini-Game: Adjective Match-Up!</h3>' +
+                '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full ' + (correctMatches === 5 ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-300") + '">' + correctMatches + '/5 Matched</span>' +
+              '</div>' +
+              '<p class="text-xs text-slate-300">Match each movie adjective with its meaning:</p>' +
+              '<div class="space-y-2">' + matchRowsHtml + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">✨ Useful Opinion Expressions (Click to add):</p>' +
+            '<div class="flex flex-wrap gap-2">' + expressionsHtml + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<label for="s4-textarea" class="block text-sm sm:text-base font-bold text-white mb-2">✍️ Write your personal opinion (30–40 words): <span class="text-rose-400">*</span></label>' +
+            '<textarea id="s4-textarea" rows="4" placeholder="Share what you liked, anything disappointing, and if you would watch it again..." class="w-full rounded-2xl bg-cinema-bg border-2 border-cinema-border focus:border-amber-400 focus:outline-none p-4 text-base text-white leading-relaxed">' + escapeHtml(state.opinionText) + '</textarea>' +
+            '<div id="s4-word-meter">' + renderWordMeter(wc, 30, 40) + '</div>' +
+            '<div id="s4-feedback">' + renderWritingFeedbackBox(state.opinionText) + '</div>' +
+          '</div>' +
+        '</div>'
+      );
     }
 
     function bindStage4Events() {
-      document.querySelectorAll("[data-adj-match]").forEach(sel => {
-        sel.addEventListener("change", (e) => {
+      document.querySelectorAll("[data-adj-match]").forEach(function(sel) {
+        sel.addEventListener("change", function(e) {
           state.adjMatches[e.target.dataset.adjMatch] = e.target.value;
           saveState(false);
           renderCurrentStage();
         });
       });
 
+      document.querySelectorAll(".s4-snippet-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          insertSnippet("s4-textarea", btn.dataset.snippet, "opinionText");
+        });
+      });
+
       const ta = document.getElementById("s4-textarea");
-      ta?.addEventListener("input", (e) => {
+      ta?.addEventListener("input", function(e) {
         state.opinionText = e.target.value;
         saveState(false);
         const wc = countWords(state.opinionText);
         document.getElementById("s4-word-meter").innerHTML = renderWordMeter(wc, 30, 40);
-        document.getElementById("s4-feedback").innerHTML = renderWritingFeedbackBox(state.opinionText, "opinion");
+        document.getElementById("s4-feedback").innerHTML = renderWritingFeedbackBox(state.opinionText);
       });
     }
 
     /* ---------------- STAGE 5: GIVE IT A RATING ---------------- */
     function renderStage5() {
       const currentRating = RATING_LABELS[state.starRating];
-      return `
-        <div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
-          <div class="border-b border-cinema-border pb-4">
-            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-2">
-              Stage 5 of 6 • Critic Score
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">⭐ How many stars does it deserve?</h2>
-            <p class="text-sm sm:text-base text-slate-300 mt-1">Click a star rating from 1 to 5, then explain your score in one complete sentence.</p>
-          </div>
+      const bigStarsHtml = [1, 2, 3, 4, 5].map(function(num) {
+        const active = num <= state.starRating;
+        return (
+          '<button type="button" data-star="' + num + '" class="star-btn text-4xl sm:text-6xl cursor-pointer focus:outline-none ' + (active ? "grayscale-0 drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]" : "opacity-35 grayscale hover:opacity-75") + '" aria-label="' + num + ' stars">⭐</button>'
+        );
+      }).join("");
 
-          <!-- Interactive 5-Star Selector -->
-          <div class="bg-cinema-panel border-2 border-amber-400/40 rounded-3xl p-6 text-center space-y-4">
-            <div class="flex items-center justify-center gap-3 sm:gap-5">
-              ${[1, 2, 3, 4, 5].map(num => {
-                const active = num <= state.starRating;
-                return `
-                  <button type="button" data-star="${num}" class="star-btn text-4xl sm:text-6xl cursor-pointer focus:outline-none ${active ? "grayscale-0 drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]" : "opacity-35 grayscale hover:opacity-75"}" aria-label="${num} stars">
-                    ⭐
-                  </button>
-                `;
-              }).join("")}
-            </div>
+      const legendHtml = [1, 2, 3, 4, 5].map(function(num) {
+        const info = RATING_LABELS[num];
+        const isSelected = state.starRating === num;
+        return (
+          '<button type="button" data-star="' + num + '" class="p-2.5 rounded-xl border text-center transition cursor-pointer ' + (isSelected ? "bg-amber-500 text-slate-950 border-amber-300 font-extrabold shadow-md" : "bg-cinema-bg text-slate-300 border-cinema-border hover:border-amber-400/50") + '">' +
+            '<div class="text-xs sm:text-sm">' + info.stars + '</div>' +
+            '<div class="text-xs font-bold mt-0.5">' + info.text + '</div>' +
+          '</button>'
+        );
+      }).join("");
 
-            <!-- Rating Scale Legend -->
-            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 pt-2">
-              ${[1, 2, 3, 4, 5].map(num => {
-                const info = RATING_LABELS[num];
-                const isSelected = state.starRating === num;
-                return `
-                  <button type="button" data-star="${num}" class="p-2.5 rounded-xl border text-center transition cursor-pointer ${isSelected ? "bg-amber-500 text-slate-950 border-amber-300 font-extrabold shadow-md" : "bg-cinema-bg text-slate-300 border-cinema-border hover:border-amber-400/50"}">
-                    <div class="text-xs sm:text-sm">${info.stars}</div>
-                    <div class="text-xs font-bold mt-0.5">${info.text}</div>
-                  </button>
-                `;
-              }).join("")}
-            </div>
+      const ratingBanner = currentRating ? (
+        '<div class="inline-block px-4 py-2 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 text-sm font-bold">' +
+          'Your Score: ' + currentRating.stars + ' (' + currentRating.text + ') — ' + currentRating.desc +
+        '</div>'
+      ) : (
+        '<p class="text-xs text-slate-400">Tap any star or rating card above to score <strong>' + escapeHtml(state.movieTitle || "your movie") + '</strong>.</p>'
+      );
 
-            ${currentRating ? `
-              <div class="inline-block px-4 py-2 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 text-sm font-bold">
-                Your Score: ${currentRating.stars} (${currentRating.text}) — ${currentRating.desc}
-              </div>
-            ` : `
-              <p class="text-xs text-slate-400">Tap any star or rating card above to score <strong>${escapeHtml(state.movieTitle || "your movie")}</strong>.</p>
-            `}
-          </div>
-
-          <!-- One-Sentence Explanation -->
-          <div class="space-y-2">
-            <div class="bg-purple-950/50 border border-purple-400/40 rounded-2xl p-3.5 text-xs sm:text-sm text-purple-100">
-              🌟 <strong>Example Sentence:</strong> <em>"I give this movie four stars because it is exciting and funny."</em>
-            </div>
-
-            <label for="s5-reason" class="block text-sm sm:text-base font-bold text-white pt-1">
-              ✍️ Explain your rating in ONE complete sentence: <span class="text-rose-400">*</span>
-            </label>
-            <input id="s5-reason" type="text" value="${escapeHtml(state.ratingExplanation)}" placeholder="I give this movie ___ stars because..." class="w-full rounded-2xl bg-cinema-bg border-2 border-cinema-border focus:border-amber-400 focus:outline-none px-4 py-3.5 text-base text-white" />
-            <div id="s5-feedback">${renderWritingFeedbackBox(state.ratingExplanation, "rating")}</div>
-          </div>
-        </div>
-      `;
+      return (
+        '<div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">' +
+          '<div class="border-b border-cinema-border pb-4">' +
+            '<span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-2">Stage 5 of 6 • Critic Score</span>' +
+            '<h2 class="text-2xl sm:text-3xl font-bold text-white">⭐ How many stars does it deserve?</h2>' +
+            '<p class="text-sm sm:text-base text-slate-300 mt-1">Click a star rating from 1 to 5, then explain your score in one complete sentence.</p>' +
+          '</div>' +
+          '<div class="bg-cinema-panel border-2 border-amber-400/40 rounded-3xl p-6 text-center space-y-4">' +
+            '<div class="flex items-center justify-center gap-3 sm:gap-5">' + bigStarsHtml + '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-5 gap-2 pt-2">' + legendHtml + '</div>' +
+            ratingBanner +
+          '</div>' +
+          '<div class="space-y-2">' +
+            '<div class="bg-purple-950/50 border border-purple-400/40 rounded-2xl p-3.5 text-xs sm:text-sm text-purple-100">' +
+              '🌟 <strong>Example Sentence:</strong> <em>"I give this movie four stars because it is exciting and funny."</em>' +
+            '</div>' +
+            '<label for="s5-reason" class="block text-sm sm:text-base font-bold text-white pt-1">✍️ Explain your rating in ONE complete sentence: <span class="text-rose-400">*</span></label>' +
+            '<input id="s5-reason" type="text" value="' + escapeHtml(state.ratingExplanation) + '" placeholder="I give this movie ___ stars because..." class="w-full rounded-2xl bg-cinema-bg border-2 border-cinema-border focus:border-amber-400 focus:outline-none px-4 py-3.5 text-base text-white" />' +
+            '<div id="s5-feedback">' + renderWritingFeedbackBox(state.ratingExplanation) + '</div>' +
+          '</div>' +
+        '</div>'
+      );
     }
 
     function bindStage5Events() {
-      document.querySelectorAll("[data-star]").forEach(btn => {
-        btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-star]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
           state.starRating = Number(btn.dataset.star);
           saveState(false);
           renderCurrentStage();
@@ -1582,10 +1532,10 @@
       });
 
       const inp = document.getElementById("s5-reason");
-      inp?.addEventListener("input", (e) => {
+      inp?.addEventListener("input", function(e) {
         state.ratingExplanation = e.target.value;
         saveState(false);
-        document.getElementById("s5-feedback").innerHTML = renderWritingFeedbackBox(state.ratingExplanation, "rating");
+        document.getElementById("s5-feedback").innerHTML = renderWritingFeedbackBox(state.ratingExplanation);
       });
     }
 
@@ -1599,91 +1549,83 @@
         "I think children and families will enjoy it because..."
       ];
 
-      return `
-        <div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
-          <div class="border-b border-cinema-border pb-4">
-            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-2">
-              Stage 6 of 6 • Final Verdict
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">🎯 Would you recommend this movie?</h2>
-            <p class="text-sm sm:text-base text-slate-300 mt-1">Help other students decide if they should watch this movie!</p>
-          </div>
+      const choicesHtml = [
+        { val: "Yes, I recommend it!", icon: "👍", color: "border-emerald-400 bg-emerald-600/25" },
+        { val: "Only for fans of this genre", icon: "🤔", color: "border-amber-400 bg-amber-600/25" },
+        { val: "No, I do not recommend it", icon: "👎", color: "border-rose-400 bg-rose-600/25" }
+      ].map(function(opt) {
+        const active = state.recommendChoice === opt.val;
+        return (
+          '<button type="button" data-rec-choice="' + opt.val + '" class="s6-choice-btn p-3.5 rounded-2xl border-2 text-left font-bold text-sm flex items-center gap-2.5 transition cursor-pointer ' + (active ? opt.color + " text-white shadow-md" : "bg-cinema-bg border-cinema-border text-slate-300 hover:border-purple-400/60") + '">' +
+            '<span class="text-xl">' + opt.icon + '</span>' +
+            '<span>' + opt.val + '</span>' +
+          '</button>'
+        );
+      }).join("");
 
-          <!-- Quick Recommendation Verdict Toggle -->
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">1. Choose your critic verdict:</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {[
-                { val: "Yes, I recommend it!", icon: "👍", color: "border-emerald-400 bg-emerald-600/25" },
-                { val: "Only for fans of this genre", icon: "🤔", color: "border-amber-400 bg-amber-600/25" },
-                { val: "No, I do not recommend it", icon: "👎", color: "border-rose-400 bg-rose-600/25" }
-              ].map(opt => {
-                const active = state.recommendChoice === opt.val;
-                return `
-                  <button type="button" data-rec-choice="${opt.val}" class="s6-choice-btn p-3.5 rounded-2xl border-2 text-left font-bold text-sm flex items-center gap-2.5 transition cursor-pointer ${active ? opt.color + " text-white shadow-md" : "bg-cinema-bg border-cinema-border text-slate-300 hover:border-purple-400/60"}">
-                    <span class="text-xl">${opt.icon}</span>
-                    <span>${opt.val}</span>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
+      const startersHtml = starters.map(function(st) {
+        return '<button type="button" data-snippet="' + escapeHtml(st) + '" class="s6-snippet-btn px-3 py-1.5 rounded-xl bg-cinema-panel hover:bg-emerald-600/35 text-emerald-100 border border-emerald-400/40 text-xs sm:text-sm font-semibold transition cursor-pointer">+ ' + escapeHtml(st) + '</button>';
+      }).join("");
 
-          <!-- Guiding Questions -->
-          <div class="bg-cinema-panel border border-cinema-border rounded-2xl p-4 text-sm text-slate-200">
-            <p class="font-bold text-amber-300 mb-1.5">🧭 Answer these questions in your recommendation:</p>
-            <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
-              <li>Would you recommend this movie?</li>
-              <li>Who would enjoy watching it? (e.g., kids, families, adventure fans, animal lovers)</li>
-              <li>Why should people watch it?</li>
-            </ul>
-          </div>
-
-          <!-- Sentence Starters -->
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">✨ Recommendation Sentence Starters (Click to insert):</p>
-            <div class="flex flex-wrap gap-2">
-              ${starters.map(st => `
-                <button type="button" onclick="insertSnippet('s6-textarea', '${st.replace(/'/g, "\\'")}', 'recommendationText')" class="px-3 py-1.5 rounded-xl bg-cinema-panel hover:bg-emerald-600/35 text-emerald-100 border border-emerald-400/40 text-xs sm:text-sm font-semibold transition cursor-pointer">
-                  + ${escapeHtml(st)}
-                </button>
-              `).join("")}
-            </div>
-          </div>
-
-          <!-- Writing Box -->
-          <div>
-            <label for="s6-textarea" class="block text-sm sm:text-base font-bold text-white mb-2">
-              ✍️ Write your recommendation (20–30 words): <span class="text-rose-400">*</span>
-            </label>
-            <textarea id="s6-textarea" rows="3" placeholder="Tell readers who will enjoy this movie and why..." class="w-full rounded-2xl bg-cinema-bg border-2 border-cinema-border focus:border-amber-400 focus:outline-none p-4 text-base text-white leading-relaxed">${escapeHtml(state.recommendationText)}</textarea>
-            <div id="s6-word-meter">${renderWordMeter(wc, 20, 30)}</div>
-            <div id="s6-feedback">${renderWritingFeedbackBox(state.recommendationText, "recommendation")}</div>
-          </div>
-        </div>
-      `;
+      return (
+        '<div class="bg-cinema-card border border-cinema-border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">' +
+          '<div class="border-b border-cinema-border pb-4">' +
+            '<span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-2">Stage 6 of 6 • Final Verdict</span>' +
+            '<h2 class="text-2xl sm:text-3xl font-bold text-white">🎯 Would you recommend this movie?</h2>' +
+            '<p class="text-sm sm:text-base text-slate-300 mt-1">Help other students decide if they should watch this movie!</p>' +
+          '</div>' +
+          '<div>' +
+            '<p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">1. Choose your critic verdict:</p>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' + choicesHtml + '</div>' +
+          '</div>' +
+          '<div class="bg-cinema-panel border border-cinema-border rounded-2xl p-4 text-sm text-slate-200">' +
+            '<p class="font-bold text-amber-300 mb-1.5">🧭 Answer these questions in your recommendation:</p>' +
+            '<ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">' +
+              '<li>Would you recommend this movie?</li>' +
+              '<li>Who would enjoy watching it? (e.g., kids, families, adventure fans, animal lovers)</li>' +
+              '<li>Why should people watch it?</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div>' +
+            '<p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">✨ Recommendation Sentence Starters (Click to insert):</p>' +
+            '<div class="flex flex-wrap gap-2">' + startersHtml + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<label for="s6-textarea" class="block text-sm sm:text-base font-bold text-white mb-2">✍️ Write your recommendation (20–30 words): <span class="text-rose-400">*</span></label>' +
+            '<textarea id="s6-textarea" rows="3" placeholder="Tell readers who will enjoy this movie and why..." class="w-full rounded-2xl bg-cinema-bg border-2 border-cinema-border focus:border-amber-400 focus:outline-none p-4 text-base text-white leading-relaxed">' + escapeHtml(state.recommendationText) + '</textarea>' +
+            '<div id="s6-word-meter">' + renderWordMeter(wc, 20, 30) + '</div>' +
+            '<div id="s6-feedback">' + renderWritingFeedbackBox(state.recommendationText) + '</div>' +
+          '</div>' +
+        '</div>'
+      );
     }
 
     function bindStage6Events() {
-      document.querySelectorAll(".s6-choice-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
+      document.querySelectorAll(".s6-choice-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
           state.recommendChoice = btn.dataset.recChoice;
           saveState(false);
           renderCurrentStage();
         });
       });
 
+      document.querySelectorAll(".s6-snippet-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          insertSnippet("s6-textarea", btn.dataset.snippet, "recommendationText");
+        });
+      });
+
       const ta = document.getElementById("s6-textarea");
-      ta?.addEventListener("input", (e) => {
+      ta?.addEventListener("input", function(e) {
         state.recommendationText = e.target.value;
         saveState(false);
         const wc = countWords(state.recommendationText);
         document.getElementById("s6-word-meter").innerHTML = renderWordMeter(wc, 20, 30);
-        document.getElementById("s6-feedback").innerHTML = renderWritingFeedbackBox(state.recommendationText, "recommendation");
+        document.getElementById("s6-feedback").innerHTML = renderWritingFeedbackBox(state.recommendationText);
       });
     }
 
-    /* ---------------- STAGE 7: FINAL MOVIE MAGAZINE REVIEW & SUBMISSION ---------------- */
+    /* ---------------- STAGE 7: FINAL MAGAZINE REVIEW ---------------- */
     function getTotalReviewWordCount() {
       return (
         countWords(state.synopsis) +
@@ -1695,26 +1637,26 @@
     }
 
     function assemblePlainTextReview() {
-      const ratingInfo = RATING_LABELS[state.starRating] || { stars: "", text: `${state.starRating}/5` };
+      const ratingInfo = RATING_LABELS[state.starRating] || { stars: "", text: state.starRating + "/5" };
       return [
-        `MOVIE REVIEW: ${state.movieTitle.toUpperCase()}`,
-        `By ${state.studentName} (${state.studentGrade}) | Date: ${state.reviewDate}`,
-        `Type: ${state.movieType} | Genre: ${state.genre}`,
-        `Main Characters: ${state.mainCharacters} | Setting: ${state.setting}`,
-        ``,
-        `SYNOPSIS:`,
+        "MOVIE REVIEW: " + state.movieTitle.toUpperCase(),
+        "By " + state.studentName + " (" + state.studentGrade + ") | Date: " + state.reviewDate,
+        "Type: " + state.movieType + " | Genre: " + state.genre,
+        "Main Characters: " + state.mainCharacters + " | Setting: " + state.setting,
+        "",
+        "SYNOPSIS:",
         state.synopsis.trim(),
-        ``,
-        `REVIEW HIGHLIGHTS (${state.selectedFeatures.join(", ")}):`,
+        "",
+        "REVIEW HIGHLIGHTS (" + state.selectedFeatures.join(", ") + "):",
         state.highlightsText.trim(),
-        ``,
-        `PERSONAL OPINION:`,
+        "",
+        "PERSONAL OPINION:",
         state.opinionText.trim(),
-        ``,
-        `RATING: ${ratingInfo.stars} (${ratingInfo.text})`,
+        "",
+        "RATING: " + ratingInfo.stars + " (" + ratingInfo.text + ")",
         state.ratingExplanation.trim(),
-        ``,
-        `RECOMMENDATION (${state.recommendChoice}):`,
+        "",
+        "RECOMMENDATION (" + state.recommendChoice + "):",
         state.recommendationText.trim()
       ].join("\n");
     }
@@ -1736,189 +1678,144 @@
     function renderStage7() {
       const ratingInfo = RATING_LABELS[state.starRating] || RATING_LABELS[5];
       const totalWords = getTotalReviewWordCount();
-      const scriptUrl = getAppsScriptUrl();
+      const scriptUrl = getAppsScriptUrl().trim();
       const isAlreadySubmitted = state.submittedSignature && state.submittedSignature === getCurrentSubmissionSignature();
 
-      return `
-        <div class="space-y-6">
-          <!-- Top Action Bar (Hidden in Print) -->
-          <div class="no-print bg-cinema-card border border-cinema-border rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-amber-300">🎉 Your Movie Review is Ready!</h2>
-              <p class="text-xs sm:text-sm text-slate-300">Preview your magazine page below, print/save as PDF, and submit it to your teacher.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button type="button" onclick="jumpToStage(1)" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs sm:text-sm font-bold cursor-pointer">
-                ✏️ Edit Sections
-              </button>
-              <button id="btn-print-pdf" type="button" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg cursor-pointer">
-                <span>🖨️</span>
-                <span>Print / Save as PDF</span>
-              </button>
-              <button id="btn-submit-review" type="button" ${isAlreadySubmitted ? "disabled" : ""} class="px-5 py-2.5 rounded-xl ${isAlreadySubmitted ? "bg-emerald-700/70 text-emerald-100 cursor-not-allowed" : "bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white cursor-pointer"} text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg">
-                <span>${isAlreadySubmitted ? "✅" : "🚀"}</span>
-                <span id="btn-submit-label">${isAlreadySubmitted ? "Review Submitted!" : "Submit Review to Teacher"}</span>
-              </button>
-            </div>
-          </div>
+      let statusBannerHtml = "";
+      if (isAlreadySubmitted) {
+        statusBannerHtml = (
+          '<div class="rounded-2xl bg-emerald-950/80 border-2 border-emerald-500 p-4 text-emerald-100 flex items-center gap-3">' +
+            '<span class="text-2xl">🏆</span>' +
+            '<div>' +
+              '<h4 class="font-bold text-emerald-300">Submitted Successfully!</h4>' +
+              '<p class="text-xs sm:text-sm">Your review was recorded on <strong>' + escapeHtml(state.lastSubmittedAt) + '</strong>. If you edit any section, you can submit an updated version.</p>' +
+            '</div>' +
+          '</div>'
+        );
+      } else if (!scriptUrl) {
+        statusBannerHtml = (
+          '<div class="rounded-2xl bg-amber-950/70 border border-amber-400/60 p-4 text-amber-100 flex items-start gap-3">' +
+            '<span class="text-2xl">ℹ️</span>' +
+            '<div class="text-xs sm:text-sm">' +
+              '<strong class="text-amber-300">Google Sheets Teacher Link Not Configured Yet:</strong> You can still click <strong>"Submit Review to Teacher"</strong> to save a local record on this device and download your PDF, or ask your teacher to connect Google Sheets in the <strong>Teacher Hub</strong>.' +
+            '</div>' +
+          '</div>'
+        );
+      }
 
-          <!-- Submission Status Alert Banner -->
-          <div id="submission-feedback-box" class="no-print ${isAlreadySubmitted || !scriptUrl ? "" : "hidden"}">
-            ${isAlreadySubmitted ? `
-              <div class="rounded-2xl bg-emerald-950/80 border-2 border-emerald-500 p-4 text-emerald-100 flex items-center gap-3">
-                <span class="text-2xl">🏆</span>
-                <div>
-                  <h4 class="font-bold text-emerald-300">Submitted Successfully!</h4>
-                  <p class="text-xs sm:text-sm">Your review was recorded on <strong>${escapeHtml(state.lastSubmittedAt)}</strong>. If you edit any section, you can submit an updated version.</p>
-                </div>
-              </div>
-            ` : (!scriptUrl ? `
-              <div class="rounded-2xl bg-amber-950/70 border border-amber-400/60 p-4 text-amber-100 flex items-start gap-3">
-                <span class="text-2xl">ℹ️</span>
-                <div class="text-xs sm:text-sm">
-                  <strong class="text-amber-300">Google Sheets Teacher Link Not Configured Yet:</strong> You can still click <strong>"Submit Review to Teacher"</strong> to save a local classroom record on this device and download your PDF, or ask your teacher to connect their Google Apps Script URL in the <strong>Teacher Hub</strong>.
-                </div>
-              </div>
-            ` : "")}
-          </div>
+      const quickEditPills = STAGES.slice(0, 6).map(function(s) {
+        return '<button type="button" data-quick-edit="' + s.id + '" class="s7-edit-pill px-2.5 py-1 rounded-lg bg-cinema-panel hover:bg-purple-600/40 text-slate-200 border border-cinema-border cursor-pointer">' + s.icon + ' ' + s.short + '</button>';
+      }).join("");
 
-          <!-- Quick Section Jump Pills (Hidden in Print) -->
-          <div class="no-print flex flex-wrap items-center gap-2 text-xs">
-            <span class="text-slate-400 font-semibold">Quick Edit:</span>
-            ${STAGES.slice(0, 6).map(s => `
-              <button type="button" onclick="jumpToStage(${s.id})" class="px-2.5 py-1 rounded-lg bg-cinema-panel hover:bg-purple-600/40 text-slate-200 border border-cinema-border cursor-pointer">
-                ${s.icon} ${s.short}
-              </button>
-            `).join("")}
-          </div>
+      const featureTagsHtml = state.selectedFeatures.map(function(f) {
+        return '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">★ ' + escapeHtml(f) + '</span>';
+      }).join("");
 
-          <!-- ================================================================
-               PROFESSIONAL CINEMA MAGAZINE PAGE (PRINT & PREVIEW READY)
-               ================================================================ -->
-          <article id="magazine-print-area" class="bg-slate-50 text-slate-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-400">
-            <!-- Magazine Masthead -->
-            <div class="bg-slate-900 text-white px-6 sm:px-10 py-5 border-b-4 border-amber-400 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <div class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-400">
-                  ★ THE YOUNG CRITIC CHRONICLE • GRADE 5 CINEMA EDITION ★
-                </div>
-                <h1 class="font-cinema text-3xl sm:text-5xl font-bold tracking-tight text-white mt-1 uppercase">
-                  ${escapeHtml(state.movieTitle)}
-                </h1>
-              </div>
-              <div class="text-right">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold uppercase tracking-wider">
-                  ${escapeHtml(state.genre)}
-                </span>
-                <div class="text-xs text-slate-300 mt-1 font-semibold">
-                  ${escapeHtml(state.movieType)} Feature • ${totalWords} Words
-                </div>
-              </div>
-            </div>
-
-            <!-- Critic Byline Strip -->
-            <div class="bg-amber-100 border-b border-amber-300 px-6 sm:px-10 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800">
-              <div>✍️ Movie Critic: <span class="text-purple-900">${escapeHtml(state.studentName)}</span></div>
-              <div>🏫 Class: <span class="text-purple-900">${escapeHtml(state.studentGrade)}</span></div>
-              <div>📅 Date: <span class="text-purple-900">${escapeHtml(state.reviewDate)}</span></div>
-            </div>
-
-            <!-- Magazine Body -->
-            <div class="p-6 sm:p-10 space-y-6">
-              <!-- Top Feature Row: Poster + Movie Fact File + Star Rating -->
-              <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                ${renderPosterVisual("h-64 w-44")}
-
-                <div class="flex-1 space-y-4 w-full">
-                  <!-- Fact Sheet -->
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                    <div class="bg-slate-100 p-3 rounded-xl">
-                      <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Movie Type</span>
-                      <span class="font-bold text-slate-900">${escapeHtml(state.movieType)} (${escapeHtml(state.genre)})</span>
-                    </div>
-                    <div class="bg-slate-100 p-3 rounded-xl">
-                      <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Setting</span>
-                      <span class="font-bold text-slate-900">${escapeHtml(state.setting)}</span>
-                    </div>
-                    <div class="sm:col-span-2 bg-slate-100 p-3 rounded-xl">
-                      <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Main Characters</span>
-                      <span class="font-bold text-slate-900">${escapeHtml(state.mainCharacters)}</span>
-                    </div>
-                  </div>
-
-                  <!-- Critic Star Rating Box -->
-                  <div class="bg-gradient-to-r from-purple-900 to-slate-900 text-white p-4 rounded-2xl border-2 border-amber-400">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                      <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Critic's Star Rating</span>
-                      <span class="text-lg sm:text-xl font-bold text-amber-300">${ratingInfo.stars} (${ratingInfo.text})</span>
-                    </div>
-                    <p class="text-sm italic text-slate-100">"${escapeHtml(state.ratingExplanation)}"</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Review Sections Grid -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Synopsis -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                  <h3 class="font-cinema text-lg font-bold text-purple-900 border-b-2 border-purple-200 pb-1.5 mb-2.5 flex items-center gap-2">
-                    <span>🎥</span>
-                    <span>1. Movie Synopsis</span>
-                  </h3>
-                  <p class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(state.synopsis)}</p>
-                </div>
-
-                <!-- Review Highlights -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                  <h3 class="font-cinema text-lg font-bold text-amber-700 border-b-2 border-amber-200 pb-1.5 mb-2.5 flex items-center gap-2">
-                    <span>⭐</span>
-                    <span>2. Review Highlights</span>
-                  </h3>
-                  <div class="flex flex-wrap gap-1.5 mb-2.5">
-                    ${state.selectedFeatures.map(f => `
-                      <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">
-                        ★ ${escapeHtml(f)}
-                      </span>
-                    `).join("")}
-                  </div>
-                  <p class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(state.highlightsText)}</p>
-                </div>
-
-                <!-- Personal Opinion -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                  <h3 class="font-cinema text-lg font-bold text-rose-700 border-b-2 border-rose-200 pb-1.5 mb-2.5 flex items-center gap-2">
-                    <span>💭</span>
-                    <span>3. Personal Opinion</span>
-                  </h3>
-                  <p class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(state.opinionText)}</p>
-                </div>
-
-                <!-- Recommendation -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                  <h3 class="font-cinema text-lg font-bold text-emerald-800 border-b-2 border-emerald-200 pb-1.5 mb-2.5 flex items-center gap-2">
-                    <span>🎯</span>
-                    <span>4. Critic's Recommendation</span>
-                  </h3>
-                  <div class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-2">
-                    Verdict: ${escapeHtml(state.recommendChoice)}
-                  </div>
-                  <p class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(state.recommendationText)}</p>
-                </div>
-              </div>
-
-              <!-- Footer Stamp -->
-              <div class="border-t border-slate-300 pt-3 flex flex-wrap items-center justify-between text-xs text-slate-500">
-                <span>Written independently in the Movie Review Writing Lab (Grade 5 EFL • CEFR A2)</span>
-                <span>Total Word Count: <strong>${totalWords} words</strong></span>
-              </div>
-            </div>
-          </article>
-        </div>
-      `;
+      return (
+        '<div class="space-y-6">' +
+          '<div class="no-print bg-cinema-card border border-cinema-border rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">' +
+            '<div>' +
+              '<h2 class="text-xl sm:text-2xl font-bold text-amber-300">🎉 Your Movie Review is Ready!</h2>' +
+              '<p class="text-xs sm:text-sm text-slate-300">Preview your magazine page below, print/save as PDF, and submit it to your teacher.</p>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-2.5">' +
+              '<button id="btn-edit-stage1" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs sm:text-sm font-bold cursor-pointer">✏️ Edit Sections</button>' +
+              '<button id="btn-print-pdf" type="button" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg cursor-pointer"><span>🖨️</span><span>Print / Save as PDF</span></button>' +
+              '<button id="btn-submit-review" type="button" ' + (isAlreadySubmitted ? "disabled" : "") + ' class="px-5 py-2.5 rounded-xl ' + (isAlreadySubmitted ? "bg-emerald-700/70 text-emerald-100 cursor-not-allowed" : "bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white cursor-pointer") + ' text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg">' +
+                '<span>' + (isAlreadySubmitted ? "✅" : "🚀") + '</span>' +
+                '<span id="btn-submit-label">' + (isAlreadySubmitted ? "Review Submitted!" : "Submit Review to Teacher") + '</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div id="submission-feedback-box" class="no-print ' + (statusBannerHtml ? "" : "hidden") + '">' + statusBannerHtml + '</div>' +
+          '<div class="no-print flex flex-wrap items-center gap-2 text-xs">' +
+            '<span class="text-slate-400 font-semibold">Quick Edit:</span>' + quickEditPills +
+          '</div>' +
+          '<article id="magazine-print-area" class="bg-slate-50 text-slate-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-400">' +
+            '<div class="bg-slate-900 text-white px-6 sm:px-10 py-5 border-b-4 border-amber-400 flex flex-wrap items-center justify-between gap-4">' +
+              '<div>' +
+                '<div class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-400">★ THE YOUNG CRITIC CHRONICLE • GRADE 5 CINEMA EDITION ★</div>' +
+                '<h1 class="font-cinema text-3xl sm:text-5xl font-bold tracking-tight text-white mt-1 uppercase">' + escapeHtml(state.movieTitle) + '</h1>' +
+              '</div>' +
+              '<div class="text-right">' +
+                '<span class="inline-block px-3.5 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold uppercase tracking-wider">' + escapeHtml(state.genre) + '</span>' +
+                '<div class="text-xs text-slate-300 mt-1 font-semibold">' + escapeHtml(state.movieType) + ' Feature • ' + totalWords + ' Words</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bg-amber-100 border-b border-amber-300 px-6 sm:px-10 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800">' +
+              '<div>✍️ Movie Critic: <span class="text-purple-900">' + escapeHtml(state.studentName) + '</span></div>' +
+              '<div>🏫 Class: <span class="text-purple-900">' + escapeHtml(state.studentGrade) + '</span></div>' +
+              '<div>📅 Date: <span class="text-purple-900">' + escapeHtml(state.reviewDate) + '</span></div>' +
+            '</div>' +
+            '<div class="p-6 sm:p-10 space-y-6">' +
+              '<div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">' +
+                renderPosterVisual("h-64 w-44") +
+                '<div class="flex-1 space-y-4 w-full">' +
+                  '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">' +
+                    '<div class="bg-slate-100 p-3 rounded-xl">' +
+                      '<span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Movie Type</span>' +
+                      '<span class="font-bold text-slate-900">' + escapeHtml(state.movieType) + ' (' + escapeHtml(state.genre) + ')</span>' +
+                    '</div>' +
+                    '<div class="bg-slate-100 p-3 rounded-xl">' +
+                      '<span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Setting</span>' +
+                      '<span class="font-bold text-slate-900">' + escapeHtml(state.setting) + '</span>' +
+                    '</div>' +
+                    '<div class="sm:col-span-2 bg-slate-100 p-3 rounded-xl">' +
+                      '<span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Main Characters</span>' +
+                      '<span class="font-bold text-slate-900">' + escapeHtml(state.mainCharacters) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="bg-gradient-to-r from-purple-900 to-slate-900 text-white p-4 rounded-2xl border-2 border-amber-400">' +
+                    '<div class="flex flex-wrap items-center justify-between gap-2 mb-1">' +
+                      '<span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Critic\'s Star Rating</span>' +
+                      '<span class="text-lg sm:text-xl font-bold text-amber-300">' + ratingInfo.stars + ' (' + ratingInfo.text + ')</span>' +
+                    '</div>' +
+                    '<p class="text-sm italic text-slate-100">"' + escapeHtml(state.ratingExplanation) + '"</p>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-6">' +
+                '<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">' +
+                  '<h3 class="font-cinema text-lg font-bold text-purple-900 border-b-2 border-purple-200 pb-1.5 mb-2.5 flex items-center gap-2"><span>🎥</span><span>1. Movie Synopsis</span></h3>' +
+                  '<p class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line">' + escapeHtml(state.synopsis) + '</p>' +
+                '</div>' +
+                '<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">' +
+                  '<h3 class="font-cinema text-lg font-bold text-amber-700 border-b-2 border-amber-200 pb-1.5 mb-2.5 flex items-center gap-2"><span>⭐</span><span>2. Review Highlights</span></h3>' +
+                  '<div class="flex flex-wrap gap-1.5 mb-2.5">' + featureTagsHtml + '</div>' +
+                  '<p class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line">' + escapeHtml(state.highlightsText) + '</p>' +
+                '</div>' +
+                '<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">' +
+                  '<h3 class="font-cinema text-lg font-bold text-rose-700 border-b-2 border-rose-200 pb-1.5 mb-2.5 flex items-center gap-2"><span>💭</span><span>3. Personal Opinion</span></h3>' +
+                  '<p class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line">' + escapeHtml(state.opinionText) + '</p>' +
+                '</div>' +
+                '<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">' +
+                  '<h3 class="font-cinema text-lg font-bold text-emerald-800 border-b-2 border-emerald-200 pb-1.5 mb-2.5 flex items-center gap-2"><span>🎯</span><span>4. Critic\'s Recommendation</span></h3>' +
+                  '<div class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-2">Verdict: ' + escapeHtml(state.recommendChoice) + '</div>' +
+                  '<p class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line">' + escapeHtml(state.recommendationText) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="border-t border-slate-300 pt-3 flex flex-wrap items-center justify-between text-xs text-slate-500">' +
+                '<span>Written independently in the Movie Review Writing Lab (Grade 5 EFL • CEFR A2)</span>' +
+                '<span>Total Word Count: <strong>' + totalWords + ' words</strong></span>' +
+              '</div>' +
+            '</div>' +
+          '</article>' +
+        '</div>'
+      );
     }
 
     function bindStage7Events() {
-      document.getElementById("btn-print-pdf")?.addEventListener("click", () => {
+      document.getElementById("btn-edit-stage1")?.addEventListener("click", function() {
+        jumpToStage(1);
+      });
+
+      document.querySelectorAll(".s7-edit-pill").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          jumpToStage(Number(btn.dataset.quickEdit));
+        });
+      });
+
+      document.getElementById("btn-print-pdf")?.addEventListener("click", function() {
         window.print();
       });
 
@@ -1926,14 +1823,13 @@
     }
 
     /*************************************************************************
-     * GOOGLE SHEETS SUBMISSION HANDLER (POST REQUEST + LOCAL BACKUP)
+     * GOOGLE SHEETS SUBMISSION HANDLER
      *************************************************************************/
     let isSubmitting = false;
 
     async function handleReviewSubmission() {
       if (isSubmitting) return;
 
-      // Validate all 6 stages before submitting
       for (let s = 1; s <= 6; s++) {
         const errs = validateStage(s);
         if (errs.length > 0) {
@@ -1959,75 +1855,67 @@
       if (submitLabel) submitLabel.textContent = "Sending Review...";
 
       const nowFormatted = new Date().toLocaleString();
-      const ratingInfo = RATING_LABELS[state.starRating] || { text: `${state.starRating}/5` };
+      const ratingInfo = RATING_LABELS[state.starRating] || { text: state.starRating + "/5" };
       const totalWords = getTotalReviewWordCount();
       const completeReviewText = assemblePlainTextReview();
       const scriptUrl = getAppsScriptUrl().trim();
 
-      // Payload matching Columns A through P
       const payload = {
-        submissionDateTime: nowFormatted,                // Column A
-        studentName: state.studentName.trim(),           // Column B
-        gradeGroup: state.studentGrade.trim(),           // Column C
-        movieTitle: state.movieTitle.trim(),             // Column D
-        movieType: state.movieType,                      // Column E
-        genre: state.genre,                              // Column F
-        mainCharacters: state.mainCharacters.trim(),     // Column G
-        synopsis: state.synopsis.trim(),                 // Column H
-        reviewHighlights: `[${state.selectedFeatures.join(", ")}] ${state.highlightsText.trim()}`, // Column I
-        personalOpinion: state.opinionText.trim(),       // Column J
-        starRating: `${state.starRating} / 5 (${ratingInfo.text})`, // Column K
-        ratingExplanation: state.ratingExplanation.trim(), // Column L
-        recommendation: `[${state.recommendChoice}] ${state.recommendationText.trim()}`, // Column M
-        wordCount: totalWords,                           // Column N
-        completeReview: completeReviewText,              // Column O
-        submissionStatus: scriptUrl ? "Submitted to Google Sheets" : "Saved Locally (Sheets Not Connected)" // Column P
+        submittedAt: nowFormatted,
+        studentName: state.studentName.trim(),
+        gradeGroup: state.studentGrade.trim(),
+        movieTitle: state.movieTitle.trim(),
+        movieType: state.movieType,
+        genre: state.genre,
+        mainCharacters: state.mainCharacters.trim(),
+        synopsis: state.synopsis.trim(),
+        highlights: "[" + state.selectedFeatures.join(", ") + "] " + state.highlightsText.trim(),
+        opinion: state.opinionText.trim(),
+        rating: state.starRating + " / 5 (" + ratingInfo.text + ")",
+        ratingReason: state.ratingExplanation.trim(),
+        recommendation: "[" + state.recommendChoice + "] " + state.recommendationText.trim(),
+        wordCount: totalWords,
+        finalReview: completeReviewText,
+        status: scriptUrl ? "Submitted to Google Sheets" : "Saved Locally (Sheets Not Connected)"
       };
 
-      // Always store a local backup copy for the Teacher Hub on this device
       saveLocalSubmissionRecord(payload);
 
       if (!scriptUrl) {
-        // Honest feedback: do NOT pretend Google Sheets received it if URL is missing
         isSubmitting = false;
         state.submittedSignature = signature;
-        state.lastSubmittedAt = `${nowFormatted} (Local Device Copy)`;
+        state.lastSubmittedAt = nowFormatted + " (Local Device Copy)";
         saveState(false);
 
         if (feedbackBox) {
           feedbackBox.classList.remove("hidden");
-          feedbackBox.innerHTML = `
-            <div class="rounded-2xl bg-amber-950/90 border-2 border-amber-400 p-4 text-amber-100 space-y-1">
-              <div class="font-bold text-amber-300 text-sm sm:text-base">⚠️ Saved Locally — Google Sheets Not Connected Yet</div>
-              <p class="text-xs sm:text-sm">Your review has been saved in this browser's Teacher Hub and is ready to Print/Save as PDF. To send reviews automatically to Google Sheets, your teacher must paste the Apps Script Web App URL inside <strong>Teacher Hub → Google Sheets Setup</strong>.</p>
-            </div>
-          `;
+          feedbackBox.innerHTML = (
+            '<div class="rounded-2xl bg-amber-950/90 border-2 border-amber-400 p-4 text-amber-100 space-y-1">' +
+              '<div class="font-bold text-amber-300 text-sm sm:text-base">⚠️ Saved Locally — Google Sheets Not Connected Yet</div>' +
+              '<p class="text-xs sm:text-sm">Your review is saved in this browser\'s Teacher Hub and ready to Print/Save as PDF. To sync automatically to Google Sheets, your teacher must paste the Apps Script URL in <strong>Teacher Hub → Connection & Settings</strong>.</p>' +
+            '</div>'
+          );
         }
         if (submitLabel) submitLabel.textContent = "Saved Locally ✓";
         showToast("Saved locally! Connect Google Sheets in Teacher Hub for cloud sync.", "info");
         return;
       }
 
-      // Perform real POST request to Google Apps Script Web App
       try {
-        // Using text/plain avoids CORS preflight issues while sending clean JSON string to Apps Script e.postData.contents
         const response = await fetch(scriptUrl, {
           method: "POST",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
 
-        let result = { status: "success" };
+        let result = { result: "success" };
         try {
           result = await response.json();
         } catch (_) {
-          // If response was opaque or plain text, check response.ok
-          if (!response.ok) throw new Error(`Server responded with status ${response.status}`);
+          if (!response.ok) throw new Error("Server responded with status " + response.status);
         }
 
-        if (result.status === "error") {
+        if (result.result === "error" || result.status === "error") {
           throw new Error(result.message || "Google Apps Script reported an error.");
         }
 
@@ -2038,19 +1926,18 @@
 
         if (feedbackBox) {
           feedbackBox.classList.remove("hidden");
-          feedbackBox.innerHTML = `
-            <div class="rounded-2xl bg-emerald-950/90 border-2 border-emerald-400 p-4 text-emerald-100 flex items-center gap-3">
-              <span class="text-3xl">🎉</span>
-              <div>
-                <div class="font-bold text-emerald-300 text-base">Awesome work, ${escapeHtml(state.studentName)}! Your review was sent to your teacher's Google Sheet!</div>
-                <p class="text-xs sm:text-sm mt-0.5">Submitted on ${escapeHtml(nowFormatted)}. You can also click <strong>Print / Save as PDF</strong> to keep a copy.</p>
-              </div>
-            </div>
-          `;
+          feedbackBox.innerHTML = (
+            '<div class="rounded-2xl bg-emerald-950/90 border-2 border-emerald-400 p-4 text-emerald-100 flex items-center gap-3">' +
+              '<span class="text-3xl">🎉</span>' +
+              '<div>' +
+                '<div class="font-bold text-emerald-300 text-base">Awesome work, ' + escapeHtml(state.studentName) + '! Your review was sent to your teacher\'s Google Sheet!</div>' +
+                '<p class="text-xs sm:text-sm mt-0.5">Submitted on ' + escapeHtml(nowFormatted) + '. You can also click <strong>Print / Save as PDF</strong> to keep a copy.</p>' +
+              '</div>' +
+            '</div>'
+          );
         }
         if (submitLabel) submitLabel.textContent = "Submitted to Teacher ✅";
         showToast("Movie review submitted to Google Sheets! 🎬", "success");
-
       } catch (err) {
         isSubmitting = false;
         if (submitBtn) submitBtn.disabled = false;
@@ -2058,12 +1945,12 @@
 
         if (feedbackBox) {
           feedbackBox.classList.remove("hidden");
-          feedbackBox.innerHTML = `
-            <div class="rounded-2xl bg-rose-950/90 border-2 border-rose-500 p-4 text-rose-100 space-y-1">
-              <div class="font-bold text-rose-300 text-sm sm:text-base">❌ Could Not Reach Google Sheets</div>
-              <p class="text-xs sm:text-sm">Error details: ${escapeHtml(err.message)}. Your work is safely saved on this device—please check your internet connection or ask your teacher to verify the Apps Script URL in Teacher Hub.</p>
-            </div>
-          `;
+          feedbackBox.innerHTML = (
+            '<div class="rounded-2xl bg-rose-950/90 border-2 border-rose-500 p-4 text-rose-100 space-y-1">' +
+              '<div class="font-bold text-rose-300 text-sm sm:text-base">❌ Could Not Reach Google Sheets</div>' +
+              '<p class="text-xs sm:text-sm">Error details: ' + escapeHtml(err.message) + '. Your work is safely saved on this device—please check your internet connection or ask your teacher to verify the Apps Script URL in Teacher Hub.</p>' +
+            '</div>'
+          );
         }
         showToast("Submission error. Check connection or Teacher Hub URL.", "error");
       }
@@ -2072,12 +1959,11 @@
     function saveLocalSubmissionRecord(payload) {
       try {
         const list = JSON.parse(localStorage.getItem(STORAGE_KEY_SUBMISSIONS) || "[]");
-        // Prevent duplicate local entry for same student + movie + date
-        const idx = list.findIndex(item =>
-          item.studentName.toLowerCase() === payload.studentName.toLowerCase() &&
-          item.movieTitle.toLowerCase() === payload.movieTitle.toLowerCase()
-        );
-        const record = { ...payload, teacherGrade: "", teacherFeedback: "" };
+        const idx = list.findIndex(function(item) {
+          return item.studentName.toLowerCase() === payload.studentName.toLowerCase() &&
+                 item.movieTitle.toLowerCase() === payload.movieTitle.toLowerCase();
+        });
+        const record = Object.assign({}, payload, { teacherGrade: "", teacherFeedback: "" });
         if (idx >= 0) {
           record.teacherGrade = list[idx].teacherGrade || "";
           record.teacherFeedback = list[idx].teacherFeedback || "";
@@ -2092,132 +1978,7 @@
     }
 
     /*************************************************************************
-     * COMPLETE GOOGLE APPS SCRIPT CODE (Displayed & Copyable in Teacher Hub)
-     *************************************************************************/
-    const GOOGLE_APPS_SCRIPT_TEMPLATE = `/**
- * 🎬 MOVIE REVIEW WRITING LAB — Google Apps Script Backend
- * Deploy as Web App:
- *   - Execute as: Me
- *   - Who has access: Anyone
- */
-
-const SHEET_NAME = "Movie Reviews";
-
-const HEADERS = [
-  "Submission Date & Time", // A
-  "Student Name",           // B
-  "Grade / Group",          // C
-  "Movie Title",            // D
-  "Movie Type",             // E
-  "Genre",                  // F
-  "Main Characters",        // G
-  "Synopsis",               // H
-  "Review Highlights",      // I
-  "Personal Opinion",       // J
-  "Star Rating",            // K
-  "Rating Explanation",     // L
-  "Recommendation",         // M
-  "Word Count",             // N
-  "Final Complete Review",  // O
-  "Submission Status",      // P
-  "Teacher Grade",          // Q (Teacher-only)
-  "Teacher Feedback",       // R (Teacher-only)
-  "Checked Status"          // S (Teacher-only)
-];
-
-function doPost(e) {
-  try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = ss.getSheetByName(SHEET_NAME);
-    if (!sheet) {
-      sheet = ss.insertSheet(SHEET_NAME);
-    }
-
-    // Create formatted header row if sheet is empty
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow(HEADERS);
-      const headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
-      headerRange.setFontWeight("bold");
-      headerRange.setBackground("#1e1b4b");
-      headerRange.setFontColor("#fbbf24");
-      sheet.setFrozenRows(1);
-    }
-
-    // Parse incoming JSON payload
-    const rawData = e.postData ? e.postData.contents : "{}";
-    const data = JSON.parse(rawData);
-
-    // Server-side validation of required fields
-    if (!data.studentName || !data.movieTitle || !data.synopsis) {
-      return jsonResponse({ status: "error", message: "Missing required review fields." });
-    }
-
-    const rowValues = [
-      data.submissionDateTime || new Date().toLocaleString(),
-      data.studentName || "",
-      data.gradeGroup || "",
-      data.movieTitle || "",
-      data.movieType || "",
-      data.genre || "",
-      data.mainCharacters || "",
-      data.synopsis || "",
-      data.reviewHighlights || "",
-      data.personalOpinion || "",
-      data.starRating || "",
-      data.ratingExplanation || "",
-      data.recommendation || "",
-      data.wordCount || 0,
-      data.completeReview || "",
-      "Submitted",
-      "", // Q: Teacher Grade
-      "", // R: Teacher Feedback
-      "Pending Review" // S: Checked Status
-    ];
-
-    // Prevent accidental duplicate submissions (same Student Name + Movie Title)
-    const lastRow = sheet.getLastRow();
-    let duplicateRowIndex = -1;
-    if (lastRow > 1) {
-      const existingData = sheet.getRange(2, 2, lastRow - 1, 3).getValues(); // Columns B, C, D
-      for (let i = 0; i < existingData.length; i++) {
-        const existingStudent = String(existingData[i][0]).trim().toLowerCase();
-        const existingMovie = String(existingData[i][2]).trim().toLowerCase();
-        if (
-          existingStudent === String(data.studentName).trim().toLowerCase() &&
-          existingMovie === String(data.movieTitle).trim().toLowerCase()
-        ) {
-          duplicateRowIndex = i + 2;
-          break;
-        }
-      }
-    }
-
-    if (duplicateRowIndex > 1) {
-      // Update existing row columns A-P while preserving Teacher columns Q-S
-      sheet.getRange(duplicateRowIndex, 1, 1, 16).setValues([rowValues.slice(0, 16)]);
-      sheet.getRange(duplicateRowIndex, 16).setValue("Updated Submission");
-    } else {
-      sheet.appendRow(rowValues);
-    }
-
-    return jsonResponse({ status: "success", message: "Review saved to Google Sheets!" });
-  } catch (err) {
-    return jsonResponse({ status: "error", message: err.toString() });
-  }
-}
-
-function doGet(e) {
-  return jsonResponse({ status: "online", service: "Movie Review Writing Lab Endpoint" });
-}
-
-function jsonResponse(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}`;
-
-    /*************************************************************************
-     * TEACHER HUB MODAL & LOCAL DASHBOARD LOGIC
+     * TEACHER HUB MODAL & LOCAL DASHBOARD
      *************************************************************************/
     function updateConnectionIndicators() {
       const url = getAppsScriptUrl().trim();
@@ -2257,7 +2018,7 @@ function jsonResponse(obj) {
       const all = JSON.parse(localStorage.getItem(STORAGE_KEY_SUBMISSIONS) || "[]");
       if (countEl) countEl.textContent = all.length;
 
-      const filtered = all.filter(item => {
+      const filtered = all.filter(function(item) {
         const matchStudentOrMovie =
           item.studentName.toLowerCase().includes(studentFilter) ||
           item.movieTitle.toLowerCase().includes(studentFilter);
@@ -2266,48 +2027,51 @@ function jsonResponse(obj) {
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-10 bg-cinema-bg rounded-2xl border border-cinema-border text-slate-400">
-            <div class="text-3xl mb-2">📭</div>
-            <p class="font-semibold">No local submissions match your filter on this device yet.</p>
-            <p class="text-xs mt-1">Once students complete Stage 7 and click Submit, their reviews appear here and in your Google Sheet.</p>
-          </div>
-        `;
+        listEl.innerHTML = (
+          '<div class="text-center py-10 bg-cinema-bg rounded-2xl border border-cinema-border text-slate-400">' +
+            '<div class="text-3xl mb-2">📭</div>' +
+            '<p class="font-semibold">No local submissions match your filter on this device yet.</p>' +
+            '<p class="text-xs mt-1">Once students complete Stage 7 and click Submit, their reviews appear here and in your Google Sheet.</p>' +
+          '</div>'
+        );
         return;
       }
 
-      listEl.innerHTML = filtered.map((sub, i) => `
-        <div class="bg-cinema-bg border border-cinema-border rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cinema-border pb-2.5">
-            <div>
-              <span class="text-base font-bold text-amber-300">${escapeHtml(sub.movieTitle)}</span>
-              <span class="text-xs text-slate-300 ml-2">by <strong>${escapeHtml(sub.studentName)}</strong> (${escapeHtml(sub.gradeGroup)})</span>
-            </div>
-            <div class="flex items-center gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-full bg-purple-600/30 text-purple-200 font-bold">${escapeHtml(sub.starRating)}</span>
-              <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">${sub.wordCount} words</span>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-900/50 text-emerald-300">${escapeHtml(sub.submissionStatus)}</span>
-            </div>
-          </div>
+      listEl.innerHTML = filtered.map(function(sub, i) {
+        return (
+          '<div class="bg-cinema-bg border border-cinema-border rounded-2xl p-4 space-y-3">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-cinema-border pb-2.5">' +
+              '<div>' +
+                '<span class="text-base font-bold text-amber-300">' + escapeHtml(sub.movieTitle) + '</span>' +
+                '<span class="text-xs text-slate-300 ml-2">by <strong>' + escapeHtml(sub.studentName) + '</strong> (' + escapeHtml(sub.gradeGroup) + ')</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 text-xs">' +
+                '<span class="px-2.5 py-1 rounded-full bg-purple-600/30 text-purple-200 font-bold">' + escapeHtml(sub.rating) + '</span>' +
+                '<span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">' + sub.wordCount + ' words</span>' +
+                '<span class="px-2.5 py-1 rounded-full bg-emerald-900/50 text-emerald-300">' + escapeHtml(sub.status) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-200 bg-cinema-panel/60 p-3 rounded-xl border border-cinema-border leading-relaxed">' + escapeHtml(sub.finalReview) + '</pre>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">' +
+              '<input type="text" data-sub-idx="' + i + '" data-sub-field="teacherGrade" placeholder="Teacher Grade (e.g. 9.5/10)" value="' + escapeHtml(sub.teacherGrade || "") + '" class="local-teacher-note rounded-xl bg-cinema-panel border border-cinema-border px-3 py-1.5 text-xs text-white" />' +
+              '<input type="text" data-sub-idx="' + i + '" data-sub-field="teacherFeedback" placeholder="Teacher Feedback comment..." value="' + escapeHtml(sub.teacherFeedback || "") + '" class="local-teacher-note sm:col-span-2 rounded-xl bg-cinema-panel border border-cinema-border px-3 py-1.5 text-xs text-white" />' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
 
-          <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-200 bg-cinema-panel/60 p-3 rounded-xl border border-cinema-border leading-relaxed">${escapeHtml(sub.completeReview)}</pre>
-
-          <!-- Local Teacher Feedback & Grade Controls -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-            <input type="text" placeholder="Teacher Grade (e.g. 9.5/10 or A)" value="${escapeHtml(sub.teacherGrade || "")}" onchange="updateLocalTeacherNote(${i}, 'teacherGrade', this.value)" class="rounded-xl bg-cinema-panel border border-cinema-border px-3 py-1.5 text-xs text-white" />
-            <input type="text" placeholder="Teacher Feedback comment..." value="${escapeHtml(sub.teacherFeedback || "")}" onchange="updateLocalTeacherNote(${i}, 'teacherFeedback', this.value)" class="sm:col-span-2 rounded-xl bg-cinema-panel border border-cinema-border px-3 py-1.5 text-xs text-white" />
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function updateLocalTeacherNote(index, field, value) {
-      const all = JSON.parse(localStorage.getItem(STORAGE_KEY_SUBMISSIONS) || "[]");
-      if (all[index]) {
-        all[index][field] = value;
-        localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(all));
-        showToast("Teacher note saved locally!", "success");
-      }
+      listEl.querySelectorAll(".local-teacher-note").forEach(function(inp) {
+        inp.addEventListener("change", function(e) {
+          const idx = Number(e.target.dataset.subIdx);
+          const field = e.target.dataset.subField;
+          const allSubs = JSON.parse(localStorage.getItem(STORAGE_KEY_SUBMISSIONS) || "[]");
+          if (allSubs[idx]) {
+            allSubs[idx][field] = e.target.value;
+            localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(allSubs));
+            showToast("Teacher note saved locally!", "success");
+          }
+        });
+      });
     }
 
     function exportLocalSubmissionsCSV() {
@@ -2322,72 +2086,75 @@ function jsonResponse(obj) {
         "Star Rating", "Rating Explanation", "Recommendation", "Word Count",
         "Complete Review", "Status", "Teacher Grade", "Teacher Feedback"
       ];
-      const rows = all.map(s => [
-        s.submissionDateTime, s.studentName, s.gradeGroup, s.movieTitle, s.movieType,
-        s.genre, s.mainCharacters, s.synopsis, s.reviewHighlights, s.personalOpinion,
-        s.starRating, s.ratingExplanation, s.recommendation, s.wordCount,
-        s.completeReview, s.submissionStatus, s.teacherGrade || "", s.teacherFeedback || ""
-      ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+      const rows = all.map(function(s) {
+        return [
+          s.submittedAt, s.studentName, s.gradeGroup, s.movieTitle, s.movieType,
+          s.genre, s.mainCharacters, s.synopsis, s.highlights, s.opinion,
+          s.rating, s.ratingReason, s.recommendation, s.wordCount,
+          s.finalReview, s.status, s.teacherGrade || "", s.teacherFeedback || ""
+        ].map(function(v) {
+          return '"' + String(v || "").replace(/"/g, '""') + '"';
+        }).join(",");
+      });
 
-      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(",")].concat(rows).join("\n");
       const encodedUri = encodeURI(csvContent);
       const link = document.createElement("a");
       link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `movie_reviews_${new Date().toISOString().slice(0, 10)}.csv`);
+      link.setAttribute("download", "movie_reviews_" + new Date().toISOString().slice(0, 10) + ".csv");
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
     }
 
     /*************************************************************************
-     * TOAST & CUSTOM CONFIRMATION MODAL (No alert/confirm)
+     * TOAST & CONFIRMATION MODAL
      *************************************************************************/
-    function showToast(message, type = "info") {
+    function showToast(message, type) {
       const container = document.getElementById("toast-container");
       const toast = document.createElement("div");
       let bg = "bg-slate-900 border-purple-500 text-white";
       if (type === "success") bg = "bg-emerald-950 border-emerald-400 text-emerald-100";
       if (type === "error") bg = "bg-rose-950 border-rose-400 text-rose-100";
 
-      toast.className = `pointer-events-auto rounded-2xl border-2 px-4 py-3 text-xs sm:text-sm font-bold shadow-2xl transition-all duration-300 ${bg}`;
+      toast.className = "pointer-events-auto rounded-2xl border-2 px-4 py-3 text-xs sm:text-sm font-bold shadow-2xl transition-all duration-300 " + bg;
       toast.textContent = message;
       container.appendChild(toast);
 
-      setTimeout(() => {
+      setTimeout(function() {
         toast.style.opacity = "0";
         toast.style.transform = "translateY(8px)";
-        setTimeout(() => toast.remove(), 300);
+        setTimeout(function() { toast.remove(); }, 300);
       }, 3400);
     }
 
-    function openConfirmModal({ icon = "🍿", title, message, onConfirm }) {
+    function openConfirmModal(opts) {
       const modal = document.getElementById("confirm-modal");
-      document.getElementById("confirm-icon").textContent = icon;
-      document.getElementById("confirm-title").textContent = title;
-      document.getElementById("confirm-message").textContent = message;
+      document.getElementById("confirm-icon").textContent = opts.icon || "🍿";
+      document.getElementById("confirm-title").textContent = opts.title || "Are you sure?";
+      document.getElementById("confirm-message").textContent = opts.message || "";
       modal.classList.remove("hidden");
 
       const okBtn = document.getElementById("confirm-ok");
       const cancelBtn = document.getElementById("confirm-cancel");
 
-      const cleanup = () => {
+      const cleanup = function() {
         modal.classList.add("hidden");
         okBtn.onclick = null;
         cancelBtn.onclick = null;
       };
 
       cancelBtn.onclick = cleanup;
-      okBtn.onclick = () => {
+      okBtn.onclick = function() {
         cleanup();
-        if (onConfirm) onConfirm();
+        if (opts.onConfirm) opts.onConfirm();
       };
     }
 
     /*************************************************************************
      * INITIALIZATION & EVENT WIRING
      *************************************************************************/
-    window.addEventListener("DOMContentLoaded", () => {
-      // Populate top student header fields
+    window.addEventListener("DOMContentLoaded", function() {
       const nameInput = document.getElementById("student-name");
       const gradeInput = document.getElementById("student-grade");
       const dateInput = document.getElementById("review-date");
@@ -2396,28 +2163,28 @@ function jsonResponse(obj) {
       gradeInput.value = state.studentGrade;
       dateInput.value = state.reviewDate;
 
-      nameInput.addEventListener("input", (e) => {
+      nameInput.addEventListener("input", function(e) {
         state.studentName = e.target.value;
         saveState(false);
       });
-      gradeInput.addEventListener("input", (e) => {
+      gradeInput.addEventListener("input", function(e) {
         state.studentGrade = e.target.value;
         saveState(false);
       });
-      dateInput.addEventListener("change", (e) => {
+      dateInput.addEventListener("change", function(e) {
         state.reviewDate = e.target.value;
         saveState(false);
       });
 
-      // Header Buttons
-      document.getElementById("btn-save-progress").addEventListener("click", () => saveState(true));
+      document.getElementById("btn-close-validation")?.addEventListener("click", hideValidationBanner);
+      document.getElementById("btn-save-progress")?.addEventListener("click", function() { saveState(true); });
 
-      document.getElementById("btn-reset-lab").addEventListener("click", () => {
+      document.getElementById("btn-reset-lab")?.addEventListener("click", function() {
         openConfirmModal({
           icon: "🎬",
           title: "Start a Brand-New Movie Review?",
           message: "This will clear your current draft so you can write about a new movie. Make sure you have printed or submitted your work first!",
-          onConfirm: () => {
+          onConfirm: function() {
             const keepName = state.studentName;
             const keepGrade = state.studentGrade;
             state = getDefaultState();
@@ -2431,8 +2198,7 @@ function jsonResponse(obj) {
         });
       });
 
-      // Bottom Navigation
-      document.getElementById("btn-prev").addEventListener("click", () => {
+      document.getElementById("btn-prev")?.addEventListener("click", function() {
         if (state.currentStage > 1) {
           hideValidationBanner();
           state.currentStage -= 1;
@@ -2442,7 +2208,7 @@ function jsonResponse(obj) {
         }
       });
 
-      document.getElementById("btn-next").addEventListener("click", () => {
+      document.getElementById("btn-next")?.addEventListener("click", function() {
         const errors = validateStage(state.currentStage);
         if (errors.length > 0) {
           showValidationErrors(errors);
@@ -2457,21 +2223,22 @@ function jsonResponse(obj) {
         }
       });
 
-      // Teacher Hub Modal Controls
-      document.getElementById("apps-script-code-block").textContent = GOOGLE_APPS_SCRIPT_TEMPLATE;
+      // Teacher Hub setup
+      const codeBlock = document.getElementById("apps-script-code-block");
+      if (codeBlock) codeBlock.textContent = getAppsScriptCodeText();
       updateConnectionIndicators();
 
-      document.getElementById("btn-teacher-hub").addEventListener("click", () => {
+      document.getElementById("btn-teacher-hub")?.addEventListener("click", function() {
         document.getElementById("teacher-modal").classList.remove("hidden");
         document.getElementById("teacher-pin-error").classList.add("hidden");
         renderLocalSubmissionsDashboard();
       });
 
-      document.getElementById("close-teacher-modal").addEventListener("click", () => {
+      document.getElementById("close-teacher-modal")?.addEventListener("click", function() {
         document.getElementById("teacher-modal").classList.add("hidden");
       });
 
-      document.getElementById("teacher-pin-submit").addEventListener("click", () => {
+      document.getElementById("teacher-pin-submit")?.addEventListener("click", function() {
         const entered = document.getElementById("teacher-pin-input").value.trim();
         if (entered === TEACHER_PIN) {
           document.getElementById("teacher-pin-gate").classList.add("hidden");
@@ -2483,27 +2250,26 @@ function jsonResponse(obj) {
         }
       });
 
-      document.getElementById("teacher-pin-input").addEventListener("keydown", (e) => {
+      document.getElementById("teacher-pin-input")?.addEventListener("keydown", function(e) {
         if (e.key === "Enter") document.getElementById("teacher-pin-submit").click();
       });
 
-      // Teacher Tabs
-      document.querySelectorAll(".teacher-tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
+      document.querySelectorAll(".teacher-tab-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
           const tab = btn.dataset.teacherTab;
-          document.querySelectorAll(".teacher-tab-btn").forEach(b => {
+          document.querySelectorAll(".teacher-tab-btn").forEach(function(b) {
             b.className = "teacher-tab-btn px-4 py-2.5 rounded-t-xl font-semibold text-sm text-slate-400 hover:text-white cursor-pointer";
           });
           btn.className = "teacher-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-sm bg-cinema-panel text-amber-300 border-t border-x border-cinema-border cursor-pointer";
 
-          document.getElementById("teacher-tab-setup").classList.toggle("hidden", tab !== "setup");
           document.getElementById("teacher-tab-submissions").classList.toggle("hidden", tab !== "submissions");
+          document.getElementById("teacher-tab-connection").classList.toggle("hidden", tab !== "connection");
+          document.getElementById("teacher-tab-script").classList.toggle("hidden", tab !== "script");
           if (tab === "submissions") renderLocalSubmissionsDashboard();
         });
       });
 
-      // Save / Clear Apps Script URL
-      document.getElementById("save-apps-script-url").addEventListener("click", () => {
+      document.getElementById("save-apps-script-url")?.addEventListener("click", function() {
         const url = document.getElementById("apps-script-url-input").value.trim();
         if (!url || !url.startsWith("https://script.google.com/")) {
           showToast("Please paste a valid Google Apps Script Web App URL (https://script.google.com/...).", "error");
@@ -2515,17 +2281,16 @@ function jsonResponse(obj) {
         showToast("Google Sheets Web App URL saved! ✅", "success");
       });
 
-      document.getElementById("clear-apps-script-url").addEventListener("click", () => {
+      document.getElementById("clear-apps-script-url")?.addEventListener("click", function() {
         localStorage.removeItem(STORAGE_KEY_URL);
         updateConnectionIndicators();
         if (state.currentStage === 7) renderCurrentStage();
         showToast("Disconnected Google Sheets URL.", "info");
       });
 
-      // Copy Apps Script using execCommand fallback for iframe compatibility
-      document.getElementById("copy-apps-script-btn").addEventListener("click", () => {
+      document.getElementById("copy-apps-script-btn")?.addEventListener("click", function() {
         const tempArea = document.createElement("textarea");
-        tempArea.value = GOOGLE_APPS_SCRIPT_TEMPLATE;
+        tempArea.value = getAppsScriptCodeText();
         document.body.appendChild(tempArea);
         tempArea.select();
         document.execCommand("copy");
@@ -2533,12 +2298,10 @@ function jsonResponse(obj) {
         showToast("Google Apps Script copied to clipboard! 📋", "success");
       });
 
-      // Local Dashboard Filters & CSV Export
       document.getElementById("filter-student")?.addEventListener("input", renderLocalSubmissionsDashboard);
       document.getElementById("filter-grade")?.addEventListener("input", renderLocalSubmissionsDashboard);
       document.getElementById("export-csv-btn")?.addEventListener("click", exportLocalSubmissionsCSV);
 
-      // Initial render
       renderCurrentStage();
     });
   </script>
